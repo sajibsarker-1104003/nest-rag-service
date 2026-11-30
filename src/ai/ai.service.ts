@@ -2,9 +2,19 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { chunkText, type ChunkOptions } from './chunker.js';
+
+/** A retrieved chunk as reported to clients. `id` is the document id. */
+export type Source = {
+  id: number;
+  chunkId: number;
+  chunkIndex: number;
+  source: string | null;
+  distance: number;
+};
 
 export type AskStreamEvent =
-  | { type: 'sources'; data: { id: number; distance: number }[] }
+  | { type: 'sources'; data: Source[] }
   | { type: 'token'; data: string }
   | {
       type: 'done';
@@ -49,30 +59,49 @@ export class AiService {
     return Number(this.config.get('RAG_MAX_DISTANCE') ?? 0.45);
   }
 
-  /** Embed text with the local model. Must match the 1024-dim contract. */
-  private async embed(input: string): Promise<number[]> {
+  private get chunkOptions(): ChunkOptions {
+    return {
+      maxChars: Number(this.config.get('RAG_CHUNK_SIZE') ?? 500),
+      overlapSentences: Number(this.config.get('RAG_CHUNK_OVERLAP') ?? 1),
+    };
+  }
+
+  /** Embed several texts in one request. Each vector must have 1024 dimensions. */
+  private async embedMany(input: string[]): Promise<number[][]> {
     const res = await this.embeddingClient.embeddings.create({
       model: this.config.get('EMBEDDING_MODEL') ?? 'deepvk/USER-bge-m3',
       input,
       encoding_format: 'float',
     });
-    const vector = res.data[0].embedding;
+    // Keep the input order even if the server returns items out of order.
+    const vectors = [...res.data]
+      .sort((a, b) => a.index - b.index)
+      .map((d) => d.embedding);
 
-    if (vector.length !== 1024) {
-      throw new Error(
-        `Embedding dimension mismatch: got ${vector.length}, expected 1024`,
-      );
+    if (vectors.length !== input.length) {
+      throw new Error(`Expected ${input.length} embeddings, got ${vectors.length}`);
     }
+    for (const v of vectors) {
+      if (v.length !== 1024) {
+        throw new Error(`Embedding dimension mismatch: got ${v.length}, expected 1024`);
+      }
+    }
+    return vectors;
+  }
+
+  /** Embed one text with the local model. */
+  private async embed(input: string): Promise<number[]> {
+    const [vector] = await this.embedMany([input]);
     return vector;
   }
 
-  /** pgvector similarity search, then drop documents farther than maxDistance. */
+  /** pgvector similarity search over chunks, then drop chunks farther than maxDistance. */
   private async retrieve(question: string, limit = 5) {
     const queryVector = await this.embed(question);
 
     // cosineDistance -> <=>, asc = closest first
-    const plan = this.prisma.docs.sql.public.Document
-      .select('id', 'content')
+    const plan = this.prisma.docs.sql.public.Chunk
+      .select('id', 'documentId', 'chunkIndex', 'source', 'content')
       .select('distance', (f, fns) => fns.cosineDistance(f.embedding, queryVector))
       .orderBy((f, fns) => fns.cosineDistance(f.embedding, queryVector), {
         direction: 'asc',
@@ -99,17 +128,47 @@ export class AiService {
     ];
   }
 
-  /** Store a document: embed locally, insert into docs DB. */
-  async ingest(content: string) {
-    const vector = await this.embed(content);
+  private toSources(matches: any[]): Source[] {
+    return matches.map((m) => ({
+      id: m.documentId,
+      chunkId: m.id,
+      chunkIndex: m.chunkIndex,
+      source: m.source ?? null,
+      distance: m.distance,
+    }));
+  }
 
-    const inserted = await this.prisma.docs.orm.public.Document.create({
+  /**
+   * Store a document: split it into chunks, embed all chunks in one request,
+   * then insert the document and its chunks into the docs DB.
+   */
+  async ingest(content: string, source?: string) {
+    const pieces = chunkText(content, this.chunkOptions);
+    if (!pieces.length) throw new Error('Document is empty after normalization');
+
+    // Embed first, so a failing embedder does not leave a document without chunks.
+    const vectors = await this.embedMany(pieces);
+
+    const document = await this.prisma.docs.orm.public.Document.create({
       content,
-      embedding: vector,
+      source: source ?? null,
     });
 
-    this.logger.log(`Ingested document id=${inserted.id}`);
-    return { id: inserted.id, content };
+    // TODO: wrap document + chunk inserts in one transaction (see ADR-0007).
+    for (const [chunkIndex, piece] of pieces.entries()) {
+      await this.prisma.docs.orm.public.Chunk.create({
+        documentId: document.id,
+        chunkIndex,
+        content: piece,
+        source: source ?? null,
+        embedding: vectors[chunkIndex],
+      });
+    }
+
+    this.logger.log(
+      `Ingested document id=${document.id} source=${source ?? '-'} chunks=${pieces.length}`,
+    );
+    return { id: document.id, source: source ?? null, chunks: pieces.length };
   }
 
   /** Retrieve similar docs and generate an answer with the chat model. */
@@ -127,7 +186,7 @@ export class AiService {
 
     return {
       answer: completion.choices[0]?.message?.content ?? '',
-      sources: matches.map((m: any) => ({ id: m.id, distance: m.distance })),
+      sources: this.toSources(matches),
     };
   }
 
@@ -144,7 +203,7 @@ export class AiService {
 
     yield {
       type: 'sources',
-      data: matches.map((m: any) => ({ id: m.id, distance: m.distance })),
+      data: this.toSources(matches),
     };
 
     if (!matches.length) {

@@ -14,6 +14,8 @@ All settings come from environment variables. Copy `.env.example` to `.env`. Nev
 | CHAT_API_KEY | yes | API key for the chat provider | none |
 | CHAT_MODEL | no | Chat model. Set it explicitly (see note below) | llama-3.3-70b-versatile (code fallback) |
 | RAG_MAX_DISTANCE | no | Maximum cosine distance for a document to be used as context. Lower is stricter | 0.45 |
+| RAG_CHUNK_SIZE | no | Maximum characters per chunk. Shorter documents stay one chunk | 500 |
+| RAG_CHUNK_OVERLAP | no | Sentences repeated at the start of the next chunk | 1 |
 | OBSERVE_APP_KEY / OBSERVE_APP_SECRET | no | NestJS Observe telemetry | none |
 
 ## Note on `CHAT_MODEL`
@@ -25,6 +27,9 @@ CHAT_MODEL=openai/gpt-oss-120b
 
 ## Note on `RAG_MAX_DISTANCE`
 Documents farther than this cosine distance are dropped before the prompt is built. If none remain, the service answers `No relevant documents found.` and does not call the chat model. The value 0.45 was chosen from a small test set (see [ADR-0006](0006-similarity-threshold.md) and [benchmarks](benchmarks.md)). If good questions start returning no results, raise it (for example 0.55). If unrelated documents get through, lower it. Re-tune it when the embedding model or the document set changes.
+
+## Note on chunking
+`RAG_CHUNK_SIZE` and `RAG_CHUNK_OVERLAP` only affect documents ingested after they are changed. To apply new values, delete the chunks and re-ingest. Smaller chunks give more precise matches but less context per chunk. They also change the distances, so re-tune `RAG_MAX_DISTANCE` with the eval (see [ADR-0007](0007-document-chunking.md)).
 
 ## Variables for the baseline script
 `scripts/baseline.ts` reads these from the shell, not from `.env`:

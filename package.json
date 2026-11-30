@@ -7,6 +7,8 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "eval": "tsx scripts/eval.ts",
+    "seed": "tsx scripts/seed.ts",
     "baseline": "tsx scripts/baseline.ts",
     "build": "nest build",
     "deploy": "nest deploy",

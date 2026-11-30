@@ -21,9 +21,9 @@ export class AiController {
   @Post('documents')
   @UseGuards(JwtAuthGuard)
   @ApiBearerAuth('access-token')
-  @ApiOperation({ summary: 'Ingest a document (embed + store)' })
+  @ApiOperation({ summary: 'Ingest a document (chunk + embed + store)' })
   ingest(@Body() dto: IngestDto) {
-    return this.ai.ingest(dto.content);
+    return this.ai.ingest(dto.content, dto.source);
   }
 
   @Post('ask')

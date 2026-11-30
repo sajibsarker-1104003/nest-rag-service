@@ -6,6 +6,10 @@
 | E2E  | `yarn test:e2e` |
 | Coverage | `yarn test:cov` |
 | Cost and latency baseline | `yarn baseline` |
+| Seed eval documents | `yarn seed` |
+| Answer-quality evaluation | `yarn eval` |
+
+Unit tests for the chunker are in `src/ai/chunker.spec.ts`. They need no database or model.
 
 TODO: how e2e tests get a database (Docker Compose, test DB, etc.).
 
@@ -51,3 +55,23 @@ TOKEN=<jwt> IN_PRICE_PER_M=<usd> OUT_PRICE_PER_M=<usd> yarn baseline
 If an on-topic question shows `NO USAGE`, the script prints the start of the raw response. Typical causes: no document within the threshold (raise `RAG_MAX_DISTANCE` or check the question), or an `error` event from the chat provider. Edit the question lists at the top of the script to match your own documents.
 
 Results are recorded in [benchmarks](benchmarks.md).
+
+## Evaluation (eval set)
+`eval/documents.json` holds 12 test documents (9 short, 3 long), each with a `key`. `eval/dataset.json` holds 20 questions:
+- 15 on-topic, each with `expectedContains` (strings that must be in the answer; an inner array lists alternatives) and `expectedSources` (document keys that must be among the retrieved sources).
+- 5 off-topic (`shouldAnswer: false`). These pass if nothing is retrieved or the model says it does not know.
+
+### Run
+Start from an empty docs database, so only the eval documents are searched:
+```bash
+TOKEN=<jwt> yarn seed                      # ingests eval/documents.json with source = key
+TOKEN=<jwt> LABEL=after-chunking yarn eval # writes eval/results/after-chunking.json
+```
+The script prints PASS or FAIL per question, details of every failure, and a summary: overall, on-topic, off-topic, retrieval hit, P50 and P95 latency. Compare the new results file with an earlier one (for example `eval/results/before-chunking.json`) and record both in [benchmarks](benchmarks.md).
+
+### When to run it
+After every change to the prompt, the chat model, the embedding model, chunking settings or `RAG_MAX_DISTANCE`. A change counts as an improvement only if the score does not get worse.
+
+### Notes
+- Answer checks are substring matches after normalization (lowercase, no markdown, unified dashes, no thousands separators). They can fail a correct answer that uses other wording. Check failures by hand.
+- Results from before 2026-11-30 used `expectedDocIds`, which depended on database ids. Their `Retrieval hit` value is not meaningful (see [ADR-0007](0007-document-chunking.md)).
