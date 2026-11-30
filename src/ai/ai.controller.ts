@@ -3,6 +3,7 @@ import {
   Controller,
   HttpCode,
   Inject,
+  Logger,
   Post,
   Res,
   UseGuards,
@@ -16,6 +17,8 @@ import { JwtAuthGuard } from '../auth/jwt-auth/jwt-auth.guard.js';
 @ApiTags('ai')
 @Controller('ai')
 export class AiController {
+  private readonly logger = new Logger(AiController.name);
+
   constructor(@Inject(AiService) private readonly ai: AiService) {}
 
   @Post('documents')
@@ -48,7 +51,7 @@ export class AiController {
     });
     res.flushHeaders();
 
-    // Client disconnect hole upstream LLM request cancel hobe.
+    // If the client disconnects, cancel the upstream LLM request.
     const ac = new AbortController();
     res.on('close', () => {
       if (!res.writableEnded) ac.abort();
@@ -58,8 +61,12 @@ export class AiController {
       for await (const ev of this.ai.askStream(dto.question, ac.signal)) {
         res.write(`event: ${ev.type}\ndata: ${JSON.stringify(ev.data)}\n\n`);
       }
-    } catch {
+    } catch (err) {
       if (!ac.signal.aborted) {
+        this.logger.error(
+          `ask_stream failed: ${err instanceof Error ? err.message : String(err)}`,
+          err instanceof Error ? err.stack : undefined,
+        );
         res.write(
           `event: error\ndata: ${JSON.stringify({ message: 'stream failed' })}\n\n`,
         );

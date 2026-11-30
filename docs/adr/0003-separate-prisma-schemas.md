@@ -13,4 +13,4 @@ Use two databases, each with its own Prisma config, contract and migrations (pri
 - Independent migrations, scaling and backup policy per database.
 - No cross-database foreign keys, so ownership of documents cannot be enforced by the database alone.
 - Two connection strings to manage (USERS_DATABASE_URL, DOCS_DATABASE_URL).
-- TODO: add the original reason for the split if it differs from the above.
+- Open item for the author: if the original reason for the split differs from the Context above, record it here.

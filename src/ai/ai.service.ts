@@ -51,7 +51,7 @@ export class AiService {
   }
 
   private get chatModel(): string {
-    return this.config.get<string>('CHAT_MODEL') ?? 'llama-3.3-70b-versatile';
+    return this.config.get<string>('CHAT_MODEL') ?? 'openai/gpt-oss-120b';
   }
 
   /** Maximum cosine distance for a document to be used as context. */

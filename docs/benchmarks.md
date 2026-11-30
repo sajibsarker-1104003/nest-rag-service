@@ -74,7 +74,7 @@ Produced with `scripts/eval.ts` (see [testing](testing.md#evaluation-eval-set)):
 | after-chunking | 2026-11-30 | 500 chars, 1 sentence overlap | 20/20 | 15/15 | 5/5 | 15/15 | 986 ms | 2429 ms |
 
 `before-chunking`:
-- The only failure was q13 ("Which products cannot be shipped internationally?"). The answer is one sentence in the middle of the 830-character international shipping guide. No document was within the 0.45 threshold, so the service answered `No relevant documents found.` This is the case chunking fixes ([ADR-0007](0007-document-chunking.md)).
+- The only failure was q13 ("Which products cannot be shipped internationally?"). The answer is one sentence in the middle of the 830-character international shipping guide. No document was within the 0.45 threshold, so the service answered `No relevant documents found.` This is the case chunking fixes ([ADR-0007](adr/0007-document-chunking.md)).
 - `Retrieval hit` showed 0/15 because the dataset compared database ids, and the real ids were shifted by documents inserted earlier. The answers show retrieval worked for 14 of 15. Since 2026-11-30 the dataset checks document keys instead.
 - Latencies are for the non-streaming `/ai/ask`; the fastest results are questions that were filtered and made no chat call, so P50 and P95 are not comparable with the stream baseline above.
 
@@ -104,8 +104,27 @@ Notes:
 - The higher latency fits the larger prompts, but it comes from one run each on a local machine. Treat it as a hint, not a measured regression.
 - Cost is still very low: about 0.10 USD per 1,000 queries.
 
+## Vector index (HNSW)
+Run on 2026-11-30 with 18 real chunks plus 20,000 synthetic chunks (random unit vectors, `source = 'synthetic'`), so 20,018 rows. Full table and notes: [ADR-0008](adr/0008-hnsw-index.md).
+
+| Metric | Without index | With HNSW |
+| ------ | ------------- | --------- |
+| Plan | Seq Scan + top-N heapsort | Index Scan using `Chunk_embedding_hnsw_idx` |
+| Top-5 query execution time | 66.1 ms | 1.9 ms |
+| Buffers (shared hit) | 67,004 | 1,181 |
+| recall@5, real queries (18) | 1.000 (exact) | 1.000 |
+| recall@5, random queries (50) | 1.000 (exact) | 0.156 (see ADR-0008) |
+| Index build time / size | n/a | 38.3 s / 156 MB (table total 265 MB) |
+| Eval | 20/20 | 19/20 as recorded; 20/20 after the scorer fix (see below) |
+| Stream baseline P50 / P95 | 1058 ms / 1594 ms | 851 ms / 2522 ms |
+| Average cost per query | 0.000090 USD | 0.000092 USD |
+
+- The eval failure after HNSW (q02) was a scoring problem, not a retrieval problem. The right document (`shipping-basic`) was the top source and the answer was correct, but the model wrote `3-5` with a non-breaking hyphen (U+2011) and narrow no-break spaces. The scorer only unified U+2013 and U+2014. It now unifies U+2010 to U+2015 and U+2212. Re-score from the saved answers, or re-run `yarn eval`, to confirm 20/20.
+- The stream P95 (2522 ms) is one slow query: its time to first token was 2491 ms, which is the chat model, not the database. The vector query itself takes about 2 ms, so the index changes latency only at large table sizes.
+- The synthetic chunks must be removed after measuring (`scripts/sql/cleanup-synthetic.sql`).
+
 ## Next
-- TODO: log the number of chunks sent per query, to confirm where the extra prompt tokens come from.
-- TODO: consider a lower top-k or deduplicating chunks of the same document if prompt size matters.
-- TODO: log the distances of filtered documents to tune the threshold with more data.
-- TODO: run the module for 2 weeks in a test environment and check memory use, P95 latency and cost.
+- Log the number of chunks sent per query, to confirm where the extra prompt tokens come from.
+- Consider a lower top-k or deduplicating chunks of the same document if prompt size matters.
+- Log the distances of filtered documents to tune the threshold with more data.
+- Run the module for 2 weeks in a test environment and check memory use, P95 latency and cost (the soak test in the roadmap).

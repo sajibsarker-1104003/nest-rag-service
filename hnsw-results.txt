@@ -1,0 +1,189 @@
+=== TOKEN: eyJhbGciOiJIUzI ===
+=== 1. SCALE SEED ===
+CREATE FUNCTION
+INSERT 0 20000
+ANALYZE
+ synthetic | count 
+-----------+-------
+ f         |    18
+ t         | 20000
+(2 rows)
+
+=== 2. EXPLAIN (no index) ===
+SET
+PREPARE
+                                                       QUERY PLAN                                                        
+-------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=859.72..859.73 rows=5 width=12) (actual time=66.036..66.038 rows=5 loops=1)
+   Buffers: shared hit=67004
+   ->  Sort  (cost=859.72..909.76 rows=20018 width=12) (actual time=66.035..66.036 rows=5 loops=1)
+         Sort Key: ((embedding <=> $1))
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=67004
+         ->  Seq Scan on "Chunk"  (cost=0.00..527.23 rows=20018 width=12) (actual time=0.026..63.303 rows=20018 loops=1)
+               Buffers: shared hit=67004
+ Planning Time: 0.156 ms
+ Execution Time: 66.062 ms
+(10 rows)
+
+DEALLOCATE
+=== 3. EVAL (no index) ===
+warning ../../../../package.json: No license field
+PASS  q01  1189ms  How many days do I have to get a refund?
+PASS  q02  1136ms  How long does standard delivery take?
+PASS  q03  1061ms  How much extra does express delivery cost?
+PASS  q04  1082ms  What is the support email address?
+PASS  q05  1083ms  Is return shipping free for a 3000 BDT order?
+PASS  q06  978ms  Can I use cash on delivery for a 20000 BDT order?
+PASS  q07  969ms  How long is the password reset link valid?
+PASS  q08  971ms  How long are gift cards valid?
+PASS  q09  1541ms  How much does the extended warranty cost?
+PASS  q10  1193ms  How long does a warranty repair take?
+PASS  q11  1193ms  What is the warranty period for chargers and cables?
+PASS  q12  1375ms  How much does international shipping cost for the first kilogram?
+PASS  q13  983ms  Which products cannot be shipped internationally?
+PASS  q14  1486ms  How many days does it take to delete my account after I ask?
+PASS  q15  947ms  How many years do you keep my personal data after my last order?
+PASS  q16  443ms  What is the capital of France?
+PASS  q17  295ms  How do I bake a chocolate cake?
+PASS  q18  294ms  Who won the 2022 World Cup?
+PASS  q19  422ms  Explain quantum computing in one sentence.
+PASS  q20  302ms  What is the price of an iPhone 15 at ShopEase?
+
+--- Failures ---
+
+--- Summary (before-hnsw) ---
+Overall:        20/20
+On-topic:       15/15
+Off-topic:      5/5
+Retrieval hit:  15/15
+P50 latency:    983 ms
+P95 latency:    1486 ms
+Saved: eval/results/before-hnsw.json
+=== 4. BASELINE (no index) ===
+warning ../../../../package.json: No license field
+ok   top=0.246  1062ms  $0.000108  How many days do I have to get a refund?
+ok   top=0.229  1013ms  $0.000116  What happens after 30 days for refunds?
+ok   top=0.341  1594ms  $0.000108  How long does standard delivery take?
+ok   top=0.356  1208ms  $0.000093  How much extra is express delivery?
+ok   top=0.297  924ms  $0.000079  What are the support hours?
+ok   top=0.283  1103ms  $0.000061  Which days is support available?
+ok   top=0.315  1058ms  $0.000046  What is the support email?
+ok   top=0.254  1372ms  $0.000130  Can I get store credit instead of a refund?
+ok   top=0.260  876ms  $0.000093  Is express delivery available in Bangladesh?
+ok   top=0.411  877ms  $0.000070  What time zone does support use?
+
+--- Off-topic (threshold tuning) ---
+off  top=none (filtered)  What is the capital of France?
+off  top=none (filtered)  Who won the 2022 World Cup?
+off  top=none (filtered)  How do I bake a chocolate cake?
+off  top=none (filtered)  Explain quantum computing in one sentence.
+
+--- Summary (on-topic) ---
+Queries ok: 10/10
+P50 latency: 1058 ms
+P95 latency: 1594 ms
+Avg prompt tokens: 255
+Avg completion tokens: 87
+Avg cost/query: $0.000090
+Saved: baseline-results.csv
+=== 5. BUILD INDEX ===
+SET
+SET
+Timing is on.
+CREATE INDEX
+Time: 38263.709 ms (00:38.264)
+Timing is off.
+ index_size | table_total_size 
+------------+------------------
+ 156 MB     | 265 MB
+(1 row)
+
+=== 6. EXPLAIN (HNSW) ===
+SET
+PREPARE
+                                                                     QUERY PLAN                                                                      
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=281.38..301.69 rows=5 width=12) (actual time=1.846..1.879 rows=5 loops=1)
+   Buffers: shared hit=1181
+   ->  Index Scan using "Chunk_embedding_hnsw_idx" on "Chunk"  (cost=281.38..81584.36 rows=20018 width=12) (actual time=1.844..1.875 rows=5 loops=1)
+         Order By: (embedding <=> $1)
+         Buffers: shared hit=1181
+ Planning Time: 0.247 ms
+ Execution Time: 1.913 ms
+(7 rows)
+
+DEALLOCATE
+=== 7. RECALL ===
+CREATE FUNCTION
+BEGIN
+  kind  | queries | recall_at_5 | top1_same 
+--------+---------+-------------+-----------
+ random |      50 |       0.156 |         9
+ real   |      18 |       1.000 |        18
+(2 rows)
+
+COMMIT
+=== 8. EVAL (HNSW) ===
+warning ../../../../package.json: No license field
+PASS  q01  1638ms  How many days do I have to get a refund?
+FAIL  q02  1035ms  How long does standard delivery take?
+PASS  q03  866ms  How much extra does express delivery cost?
+PASS  q04  939ms  What is the support email address?
+PASS  q05  950ms  Is return shipping free for a 3000 BDT order?
+PASS  q06  989ms  Can I use cash on delivery for a 20000 BDT order?
+PASS  q07  1340ms  How long is the password reset link valid?
+PASS  q08  1109ms  How long are gift cards valid?
+PASS  q09  1015ms  How much does the extended warranty cost?
+PASS  q10  1158ms  How long does a warranty repair take?
+PASS  q11  1071ms  What is the warranty period for chargers and cables?
+PASS  q12  945ms  How much does international shipping cost for the first kilogram?
+PASS  q13  864ms  Which products cannot be shipped internationally?
+PASS  q14  1398ms  How many days does it take to delete my account after I ask?
+PASS  q15  934ms  How many years do you keep my personal data after my last order?
+PASS  q16  330ms  What is the capital of France?
+PASS  q17  197ms  How do I bake a chocolate cake?
+PASS  q18  176ms  Who won the 2022 World Cup?
+PASS  q19  183ms  Explain quantum computing in one sentence.
+PASS  q20  1099ms  What is the price of an iPhone 15 at ShopEase?
+
+--- Failures ---
+q02 How long does standard delivery take?
+  sources: [shipping-basic, international-shipping, international-shipping, warranty-guide, international-shipping] top=0.341
+  answer: Standard delivery takes 3‑5 business days within Bangladesh.
+
+--- Summary (after-hnsw) ---
+Overall:        19/20
+On-topic:       14/15
+Off-topic:      5/5
+Retrieval hit:  15/15
+P50 latency:    950 ms
+P95 latency:    1398 ms
+Saved: eval/results/after-hnsw.json
+=== 9. BASELINE (HNSW) ===
+warning ../../../../package.json: No license field
+ok   top=0.246  783ms  $0.000117  How many days do I have to get a refund?
+ok   top=0.229  1089ms  $0.000121  What happens after 30 days for refunds?
+ok   top=0.341  1384ms  $0.000108  How long does standard delivery take?
+ok   top=0.356  2522ms  $0.000094  How much extra is express delivery?
+ok   top=0.297  729ms  $0.000076  What are the support hours?
+ok   top=0.283  751ms  $0.000058  Which days is support available?
+ok   top=0.315  851ms  $0.000041  What is the support email?
+ok   top=0.254  1045ms  $0.000145  Can I get store credit instead of a refund?
+ok   top=0.260  843ms  $0.000101  Is express delivery available in Bangladesh?
+ok   top=0.411  1075ms  $0.000061  What time zone does support use?
+
+--- Off-topic (threshold tuning) ---
+off  top=none (filtered)  What is the capital of France?
+off  top=none (filtered)  Who won the 2022 World Cup?
+off  top=none (filtered)  How do I bake a chocolate cake?
+off  top=none (filtered)  Explain quantum computing in one sentence.
+
+--- Summary (on-topic) ---
+Queries ok: 10/10
+P50 latency: 851 ms
+P95 latency: 2522 ms
+Avg prompt tokens: 255
+Avg completion tokens: 90
+Avg cost/query: $0.000092
+Saved: baseline-results.csv

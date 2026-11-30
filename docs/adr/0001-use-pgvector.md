@@ -12,5 +12,5 @@ Store embeddings in PostgreSQL using pgvector, with cosine distance for ranking.
 ## Consequences
 - One technology to run and back up; no separate vector database.
 - Query uses standard SQL operators via Prisma's query builder.
-- Performance at scale depends on a vector index (HNSW/IVFFlat). TODO: confirm and document.
+- Performance at scale depends on a vector index. An HNSW index was added and measured in [ADR-0008](0008-hnsw-index.md): the top-5 query went from 66 ms to 1.9 ms at about 20,000 chunks.
 - Dimension is fixed at 1024, so changing the embedding model needs a migration and re-embedding.

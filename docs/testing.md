@@ -9,12 +9,30 @@
 | Seed eval documents | `yarn seed` |
 | Answer-quality evaluation | `yarn eval` |
 
-Unit tests for the chunker are in `src/ai/chunker.spec.ts`. They need no database or model.
+## Automated tests
+None of these need a database, an embedding server or a chat provider.
 
-TODO: how e2e tests get a database (Docker Compose, test DB, etc.).
+| File | What it covers |
+| ---- | -------------- |
+| `src/ai/chunker.spec.ts` | Sentence splitting and chunking (size limit, overlap, long sentences, no lost sentence) |
+| `src/ai/dto/ai.dto.spec.ts` | Validation rules of `AskDto` and `IngestDto` |
+| `src/user/dto/user.dto.spec.ts` | Validation rules of `RegisterDto`, `LoginDto` and `UpdateUserDto` |
+| `src/user/*.spec.ts`, `src/auth/**/*.spec.ts` | "Should be defined" checks with mocked dependencies |
+| `test/app.e2e-spec.ts` (`yarn test:e2e`) | HTTP layer with `AiService` mocked and the JWT guard bypassed: `GET /health`, `400` for invalid bodies on `/ai/ask`, `/ai/documents` and `/ai/ask/stream`, and the SSE format (`text/event-stream`, `sources`, `token`, `done`) |
+
+What they do **not** cover: real retrieval, real answers, the database, JWT verification and the vector index. Those are checked by the manual steps and `yarn eval` below.
+
+An end-to-end test against real databases (register, login, ingest, ask) does not exist yet. The manual steps below cover it.
 
 ## Manual testing with Swagger
-1. Call the login endpoint, copy the `access_token`, click **Authorize** and paste it (no `Bearer` prefix).
+0. Register and log in from the shell (or from Swagger):
+   ```bash
+   curl -X POST localhost:8080/user/register -H 'Content-Type: application/json' \
+     -d '{"email":"a@b.com","password":"password123"}'
+   TOKEN=$(curl -s -X POST localhost:8080/user/login -H 'Content-Type: application/json' \
+     -d '{"email":"a@b.com","password":"password123"}' | jq -r .access_token)
+   ```
+1. In Swagger, click **Authorize** and paste the `access_token` (no `Bearer` prefix).
 2. Ingest a few documents with `POST /ai/documents`:
    ```json
    { "content": "Our refund policy: customers can request a full refund within 30 days of purchase. After 30 days, only store credit is offered." }
@@ -38,9 +56,11 @@ curl -N -X POST http://localhost:8080/ai/ask/stream \
 | ---- | -------- |
 | No or invalid JWT | `401`, normal JSON error, not an SSE stream |
 | Empty, whitespace-only, missing or non-string `question` / `content` | `400` with a validation message, also for `/ai/ask/stream` (before the stream starts) |
+| Register with a bad email or a password under 8 characters | `400` with a validation message |
 | Question unrelated to the documents | `sources: []` and `No relevant documents found.`, no chat model call |
 | Empty documents table | Same as above |
 | Client disconnects during a stream (Ctrl+C in curl) | No server error, upstream LLM request is aborted |
+| `GET /health` | `200` and `{"status":"ok"}`, no token needed |
 
 ## Baseline script
 `scripts/baseline.ts` sends two groups of questions to `/ai/ask/stream`:
@@ -55,6 +75,23 @@ TOKEN=<jwt> IN_PRICE_PER_M=<usd> OUT_PRICE_PER_M=<usd> yarn baseline
 If an on-topic question shows `NO USAGE`, the script prints the start of the raw response. Typical causes: no document within the threshold (raise `RAG_MAX_DISTANCE` or check the question), or an `error` event from the chat provider. Edit the question lists at the top of the script to match your own documents.
 
 Results are recorded in [benchmarks](benchmarks.md).
+
+## Vector index checks
+SQL scripts in `scripts/sql/`, run against the docs database:
+
+| Script | What it does |
+| ------ | ------------ |
+| `scale-seed.sql` | Adds synthetic chunks (`-v n=20000`), random unit vectors with `source = 'synthetic'` |
+| `explain-knn.sql` | Runs the app's top-5 query with `EXPLAIN (ANALYZE, BUFFERS)`: plan and execution time |
+| `hnsw-index.sql` | Creates the HNSW index, prints build time and size |
+| `recall-check.sql` | recall@5 of the index against exact search, for all real chunks and 50 random queries |
+| `cleanup-synthetic.sql` | Deletes the synthetic chunks |
+
+Run any of them like this:
+```bash
+docker exec -i ai-phase1-analytics-postgres psql -U postgres -d analytics_db < scripts/sql/explain-knn.sql
+```
+Synthetic chunks are far from every real question, so they are filtered by `RAG_MAX_DISTANCE` and the eval must still pass. If it does not, the index or the filter changed behavior. Results go in [ADR-0008](adr/0008-hnsw-index.md) and [benchmarks](benchmarks.md).
 
 ## Evaluation (eval set)
 `eval/documents.json` holds 12 test documents (9 short, 3 long), each with a `key`. `eval/dataset.json` holds 20 questions:
@@ -74,4 +111,4 @@ After every change to the prompt, the chat model, the embedding model, chunking 
 
 ### Notes
 - Answer checks are substring matches after normalization (lowercase, no markdown, unified dashes, no thousands separators). They can fail a correct answer that uses other wording. Check failures by hand.
-- Results from before 2026-11-30 used `expectedDocIds`, which depended on database ids. Their `Retrieval hit` value is not meaningful (see [ADR-0007](0007-document-chunking.md)).
+- Results from before 2026-11-30 used `expectedDocIds`, which depended on database ids. Their `Retrieval hit` value is not meaningful (see [ADR-0007](adr/0007-document-chunking.md)).

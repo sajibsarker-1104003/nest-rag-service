@@ -1,10 +1,10 @@
 {
   "name": "nest-rag-service",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "NestJS RAG service: Prisma, PostgreSQL + pgvector, local embeddings, SSE streaming, JWT auth",
+  "author": "Sajib Sarker",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "eval": "tsx scripts/eval.ts",

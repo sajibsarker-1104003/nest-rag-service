@@ -1,4 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -7,11 +8,12 @@ import { PrismaService } from '../../prisma/prisma.service.js';
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     @Inject(PrismaService) private prisma: PrismaService,
+    @Inject(ConfigService) config: ConfigService,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: process.env.JWT_SECRET ?? 'dev-secret-change-me',
+      secretOrKey: config.getOrThrow<string>('JWT_SECRET'),
     });
   }
 

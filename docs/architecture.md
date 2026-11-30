@@ -2,9 +2,10 @@
 
 ## Components
 - **NestJS API**: HTTP layer, JWT auth, request validation (DTOs)
+- **ValidationPipe** (`src/common/validation-pipe.ts`): global, runs the class-validator rules of every DTO
 - **UserService**: register, login (bcrypt + JWT), user CRUD (users DB)
 - **AiService**: chunking, embedding, ingestion, retrieval, answer generation, and streamed answers (docs DB)
-- **Chunker** (`src/ai/chunker.ts`): sentence-aware splitting of documents into chunks, see [ADR-0007](0007-document-chunking.md)
+- **Chunker** (`src/ai/chunker.ts`): sentence-aware splitting of documents into chunks, see [ADR-0007](adr/0007-document-chunking.md)
 - **Embedding server (local)**: OpenAI-compatible, model `deepvk/USER-bge-m3`, 1024 dimensions
 - **Chat provider**: OpenAI-compatible (Groq by default), model `openai/gpt-oss-120b` (set via `CHAT_MODEL`)
 - **PostgreSQL**: users DB, and docs DB with pgvector
@@ -15,10 +16,21 @@
 | POST | `/ai/documents` | JWT | Ingest a document (chunk, embed and store) |
 | POST | `/ai/ask` | JWT | Ask a question, full answer in one JSON response |
 | POST | `/ai/ask/stream` | JWT | Ask a question, answer streamed over SSE |
+| GET | `/health` | none | Liveness check, returns `{ "status": "ok" }` (no database or model call) |
 
-Request bodies are validated: `question` (max 1000 characters) and `content` (max 20000 characters) must be non-empty strings after trimming. `source` is optional (max 100 characters; letters, digits, `.`, `_`, `-`). Invalid input returns `400` with a list of messages, also for the stream endpoint (it happens before the stream starts).
+Auth and user endpoints:
 
-TODO: list the auth and user endpoints (register, login, user CRUD) and which ones require JWT.
+| Method | Path | Auth | Description |
+| ------ | ---- | ---- | ----------- |
+| POST | `/user/register` | none | Register. Body: `email`, `password` (8 to 72 characters), optional `name` |
+| POST | `/user/login` | none | Returns `{ access_token, user }`. The token is valid for 1 day |
+| POST | `/user` | JWT | Create a user (same as register) |
+| GET | `/user` | JWT | List users |
+| GET | `/user/:id` | JWT | Get one user |
+| PATCH | `/user/:id` | JWT | Update `name`, `email` or `password` |
+| DELETE | `/user/:id` | JWT | Delete a user |
+
+Request bodies are validated by a global `ValidationPipe` (`transform: true`, `whitelist: true`, so unknown properties are dropped). `question` (max 1000 characters) and `content` (max 20000 characters) must be non-empty strings after trimming. `source` is optional (max 100 characters; letters, digits, `.`, `_`, `-`). Invalid input returns `400` with a list of messages, also for the stream endpoint (it happens before the stream starts).
 
 ## Ingestion flow
 ```mermaid
@@ -38,7 +50,7 @@ sequenceDiagram
   end
   A-->>C: { id, source, chunks: N }
 ```
-Embedding happens before any insert, so an embedding failure leaves nothing in the database. The inserts are not yet in one transaction (see [ADR-0007](0007-document-chunking.md)).
+Embedding happens before any insert, so an embedding failure leaves nothing in the database. The inserts are not yet in one transaction (see [ADR-0007](adr/0007-document-chunking.md)).
 
 ## Query flow
 ```mermaid
@@ -62,10 +74,10 @@ sequenceDiagram
     A-->>C: { answer, sources: [{ id, chunkId, chunkIndex, source, distance }] }
   end
 ```
-The system prompt tells the model to answer only from the provided context and to say it does not know otherwise. See [ADR-0006](0006-similarity-threshold.md) for the distance filter.
+The system prompt tells the model to answer only from the provided context and to say it does not know otherwise. See [ADR-0006](adr/0006-similarity-threshold.md) for the distance filter.
 
 ## Streaming query flow (SSE)
-`POST /ai/ask/stream` runs the same retrieval, then streams the answer as Server-Sent Events. See [ADR-0005](0005-sse-streaming.md).
+`POST /ai/ask/stream` runs the same retrieval, then streams the answer as Server-Sent Events. See [ADR-0005](adr/0005-sse-streaming.md).
 
 ```mermaid
 sequenceDiagram
@@ -122,11 +134,14 @@ From the baseline runs (10 questions, see [benchmarks](benchmarks.md)):
 - Time to first token is close to total latency, because it includes embedding, the DB search and the model's reasoning time before the first token.
 
 ## Known limitations
-- Document and chunk inserts are not in one transaction, and `Chunk.documentId` has no foreign key yet (see [ADR-0007](0007-document-chunking.md)).
+- Document and chunk inserts are not in one transaction, and `Chunk.documentId` has no foreign key yet (see [ADR-0007](adr/0007-document-chunking.md)).
 - Several chunks of one document can be returned and sent as context; there is no deduplication.
 - Documents ingested before chunking have no chunks and must be re-ingested.
 - The distance threshold was chosen from a small test set. The highest on-topic distance seen (0.411) is close to the limit (0.45), so a rephrased question may be filtered by mistake. It has to be re-tuned when the embedding model or the documents change.
 - The distance filter runs in application code after the top-5 query, not in SQL.
-- No vector index is confirmed yet, so similarity search may be a sequential scan (see [database](database.md)).
+- The HNSW index is created with SQL (`scripts/sql/hnsw-index.sql`), not by a Prisma migration, so a fresh database has no index until the script is run (see [database](database.md) and [ADR-0008](adr/0008-hnsw-index.md)).
 - Documents have no owner, so all authenticated users share one document pool.
+- Any authenticated user can list, update and delete any user. There are no roles or ownership checks on `/user`.
+- `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` are required at startup (`app.module.ts` uses `getOrThrow`), so the app cannot run without a NestJS Observe link.
+- There is no rate limiting on the AI endpoints, so one user can spend the chat provider budget.
 - Swagger UI shows a streamed response only after it finishes. Use `curl -N` to see tokens arrive.

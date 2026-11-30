@@ -1,11 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule, ObserveInstrument } from './app.module.js';
+import { createValidationPipe } from './common/validation-pipe.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
+
+  // Without this pipe the class-validator decorators in the DTOs do nothing.
+  app.useGlobalPipes(createValidationPipe());
 
   const config = new DocumentBuilder()
     .setTitle('AI Backend Phase 1')
