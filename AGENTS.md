@@ -31,3 +31,12 @@ When a task depends on how the app behaves in production - an error users hit, a
 
 - The Observe MCP server answers those questions directly: errors with their traces and logs, slow operations, jobs, and what a release changed (`find_regressions`, `diff_release`). It is included on the Pro plan and above. In Claude Code: `claude mcp add observe --transport http https://observe-api.nestjs.com/mcp`, and the client opens a browser to approve. Other clients: https://www.observe.nestjs.com/documentation/mcp
 - Without it, the user can open the request or error in the Observe dashboard and click **Copy agent prompt**, which hands over that page's trace, stack and logs as text.
+
+
+## Project notes: nest-rag-service
+
+- Layout: `src/ai` (chunking, ingestion, retrieval, streaming), `src/user` and `src/auth` (users, JWT), `src/common` (shared validation pipe), `src/prisma` (two Prisma clients: users and docs), `prisma/` (contracts and migrations), `scripts/` (seed, eval, baseline, soak, SQL for the vector index), `eval/` (eval documents, questions and saved results), `docs/` (architecture, ADRs in `docs/adr/`).
+- Commands: `yarn test`, `yarn test:e2e`, `yarn lint`, `yarn build`, `yarn contract:emit`, `yarn db:update`, `yarn db:verify`, `yarn baseline`, `yarn soak`. Details in `docs/testing.md`, `docs/benchmarks.md` and `docs/operations.md`.
+- Every DTO property needs a class-validator decorator: the global `ValidationPipe` runs with `whitelist: true` and drops anything else.
+- The HNSW index is created with `scripts/sql/hnsw-index.sql`, not by a Prisma migration.
+- After changing retrieval, prompts or models, run `yarn eval` and update `docs/benchmarks.md`. Re-run `yarn baseline` / `yarn soak` when latency or cost may have shifted. Keep `README.md` and `docs/` in sync with code changes (see `CONTRIBUTING.md`).

@@ -9,6 +9,7 @@ export default definePrismaConfig({
     migrations: { dir: './prisma/docs/migrations' },
     extensions: [pgvector],
     db: {
+      connection: process.env.DOCS_DATABASE_URL!,
     },
   }),
   skills: { check: false },

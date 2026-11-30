@@ -21,7 +21,7 @@ export class UserService {
 
   private stripPassword(user: any) {
     if (!user) return user;
-    const { password, ...safe } = user;
+    const { password: _password, ...safe } = user;
     return safe;
   }
 

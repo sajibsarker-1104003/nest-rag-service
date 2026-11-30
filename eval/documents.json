@@ -1,0 +1,50 @@
+[
+  {
+    "key": "refund-policy",
+    "content": "Our refund policy: customers can request a full refund within 30 days of purchase. After 30 days, only store credit is offered."
+  },
+  {
+    "key": "shipping-basic",
+    "content": "Shipping: standard delivery takes 3-5 business days within Bangladesh. Express delivery takes 1-2 business days and costs 150 BDT extra."
+  },
+  {
+    "key": "support-hours",
+    "content": "Support hours: our support team is available Sunday to Thursday, 9 AM to 6 PM Bangladesh time. Email: support@example.com"
+  },
+  {
+    "key": "return-shipping",
+    "content": "Return shipping is free for orders above 2000 BDT. For smaller orders, the customer pays a flat 100 BDT return shipping fee."
+  },
+  {
+    "key": "payment-methods",
+    "content": "We accept bKash, Nagad, Visa and Mastercard cards, and cash on delivery. Cash on delivery is available only for orders below 15000 BDT."
+  },
+  {
+    "key": "password-reset",
+    "content": "To reset your password, click Forgot password on the login page and enter your email. The reset link is valid for 30 minutes."
+  },
+  {
+    "key": "order-cancellation",
+    "content": "Orders can be cancelled free of charge until they are handed to the courier. After that, the order must be returned using the return policy."
+  },
+  {
+    "key": "gift-cards",
+    "content": "Gift cards are valid for 12 months from the purchase date. They cannot be exchanged for cash and cannot be used to buy other gift cards."
+  },
+  {
+    "key": "loyalty-points",
+    "content": "Customers earn 1 loyalty point for every 100 BDT spent. 100 points can be redeemed for a 50 BDT discount. Points expire after 24 months."
+  },
+  {
+    "key": "warranty-guide",
+    "content": "Warranty and repairs guide. All electronics sold by ShopEase come with a 12 month warranty that starts on the delivery date. The warranty covers manufacturing defects and hardware failures that happen during normal use. It does not cover water damage, physical damage from drops, or damage caused by unofficial repairs. Accessories such as chargers, cables and cases have a shorter warranty of 3 months. To make a warranty claim, email support with your order number and clear photos or a short video of the problem. Our team replies within 2 business days and tells you where to send the product. Repairs usually take 7 to 10 business days after we receive the item. If a product cannot be repaired within 21 days, we replace it with the same model or a similar one. Customers can buy an extended warranty for one extra year. The extended warranty costs 8 percent of the product price and must be bought within 30 days of delivery."
+  },
+  {
+    "key": "international-shipping",
+    "content": "International shipping guide. ShopEase currently ships to India, Nepal and Sri Lanka. International delivery takes 7 to 14 business days after the order is handed to the courier. The shipping cost is 1200 BDT for the first kilogram and 400 BDT for each extra kilogram. Customs duties and import taxes are not included in the price and must be paid by the customer when the parcel arrives. Every international order gets a tracking number by email, and tracking updates can take up to 48 hours to appear. Batteries, liquids, perfumes and aerosol products cannot be shipped internationally. If a parcel is lost, the customer must report it within 30 days of the shipping date. After the courier confirms the loss, we send a replacement or a full refund, including the shipping cost. International orders cannot use cash on delivery."
+  },
+  {
+    "key": "privacy-policy",
+    "content": "Privacy and data policy. When you create an account or place an order, we collect your name, email address, phone number, delivery address and order history. We keep this data for 5 years after your last order, because we need it for warranty claims and tax records. We never sell your personal data. We share data only with the courier company that delivers your order and with the payment provider that processes your payment. You can ask us to delete your account by emailing support, and we complete the deletion within 14 days, except for records that the law requires us to keep. Our website uses analytics cookies to understand how people use the site. You can turn these cookies off in your browser settings or in the cookie banner without losing any features. Our services are not intended for children under 16, and we do not knowingly collect data from them."
+  }
+]

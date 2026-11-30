@@ -1,34 +1,46 @@
 # Benchmarks
 
-Cost and latency baseline for `POST /ai/ask/stream`. Produced with `scripts/baseline.ts` (see [testing](testing.md)). Date of run: 2026-11-19.
+Cost, latency and soak results for `POST /ai/ask/stream`.
 
-## Setup
+- Short baseline: `scripts/baseline.ts` → `baseline-results.csv`
+- Sustained load / memory soak helper: `scripts/soak.ts` → `soak-results.csv` + `soak-summary.md`
+
+See [testing](testing.md) for how to run them.
+
+**Date of last documented short baseline:** 2026-11-19 (numbers below). Re-run after model, prompt, chunking or index changes and update this page.
+
+## Setup (short baseline)
 | Item | Value |
 | ---- | ----- |
 | Chat model | openai/gpt-oss-120b |
 | Provider | Groq |
 | Embedding model | deepvk/USER-bge-m3 (local) |
 | top-k | 5 |
-| Similarity threshold | cosine distance <= 0.45 (`RAG_MAX_DISTANCE`) |
+| Similarity threshold | cosine distance ≤ 0.45 (`RAG_MAX_DISTANCE`) |
 | Documents in DB | small test set (refund, shipping and support documents) |
-| Input price | 0.15 USD per 1M tokens (check against the provider's current pricing) |
-| Output price | 0.60 USD per 1M tokens (check against the provider's current pricing) |
+| Input price | 0.15 USD per 1M tokens (confirm against current provider pricing) |
+| Output price | 0.60 USD per 1M tokens (confirm against current provider pricing) |
 | Machine | local development machine, one request at a time |
 
-## Baseline (10 on-topic queries, threshold 0.45)
-| Metric | Value |
-| ------ | ----- |
-| Queries ok | 10 / 10 |
-| P50 latency | 813 ms |
-| P95 latency | 1285 ms |
-| Average latency | about 885 ms |
-| Average prompt tokens | 141 |
-| Average completion tokens | 86 |
-| Average cost per query | 0.000073 USD (about 0.07 USD per 1,000 queries) |
+## Short baseline — summary (10 on-topic queries)
 
-With only 10 queries, P95 is the slowest single query, so treat it as a rough number.
+| Metric | Value | Notes |
+| ------ | ----- | ----- |
+| Queries ok | 10 / 10 | |
+| **P50 latency** | **813 ms** | Median end-to-end (TTFT + generation) |
+| **P95 latency** | **1285 ms** | With only 10 samples this is the slowest query — treat as approximate |
+| Average latency | ~885 ms | |
+| Average prompt tokens | 141 | |
+| Average completion tokens | 86 | Reasoning models may include hidden reasoning tokens |
+| **Average cost per query** | **$0.000073** | ≈ **$0.07 per 1,000 queries** |
+| Cost per 1M queries (extrapolated) | ~$73 | Order-of-magnitude only |
 
-### Per query
+### How P95 is calculated
+Latencies from successful on-topic runs are sorted ascending.  
+P95 = value at index `ceil(0.95 * N) - 1` (same helper as in `scripts/baseline.ts` and `scripts/soak.ts`).  
+With N=10, P95 equals the maximum observed latency. Prefer a soak run (N ≥ 50–200) for a stable P95.
+
+### Per-query detail (short baseline)
 | Question | Top distance | Latency (ms) | Cost (USD) |
 | -------- | ------------ | ------------ | ---------- |
 | How many days do I have to get a refund? | 0.246 | 783 | 0.000057 |
@@ -42,10 +54,12 @@ With only 10 queries, P95 is the slowest single query, so treat it as a rough nu
 | Is express delivery available in Bangladesh? | 0.260 | 1011 | 0.000100 |
 | What time zone does support use? | 0.411 | 945 | 0.000063 |
 
-The most expensive and slowest query ("store credit") is worth checking in `baseline-results.csv` for its prompt and completion token split. `gpt-oss-120b` is a reasoning model, so output tokens include hidden reasoning.
+The slowest / most expensive query ("store credit") often has higher completion tokens (reasoning model). Inspect `baseline-results.csv` for the token split.
+
+Raw numbers: `baseline-results.csv` (regenerate with `yarn baseline`).
 
 ## Off-topic queries (threshold check)
-All 4 off-topic questions were filtered out: no document was within the threshold, so the service answered `No relevant documents found.` without calling the LLM (no token cost).
+All listed off-topic questions were filtered: no chunk within distance 0.45 → response `No relevant documents found.` and **no LLM call** (zero token cost).
 
 | Question | Result |
 | -------- | ------ |
@@ -54,18 +68,61 @@ All 4 off-topic questions were filtered out: no document was within the threshol
 | How do I bake a chocolate cake? | filtered |
 | Explain quantum computing in one sentence. | filtered |
 
-## Threshold notes
-- On-topic top distances ranged from 0.229 to 0.411. In earlier manual tests, unrelated documents had distances of 0.51 and above.
-- The threshold of 0.45 sits between those two groups, but the margin above the highest on-topic query (0.411, "time zone") is only about 0.04. A differently phrased question could be filtered by mistake.
-- The distances of the filtered off-topic documents were not recorded, so the lower end of the "unrelated" range is based on the earlier manual tests only.
-- Smoke test before the threshold (one query, 4 documents sent as context): 212 prompt tokens. Average prompt tokens with the threshold: 141. These are different questions, so this is a hint, not a controlled comparison.
+## Cost model (per query)
+```
+costUsd = (promptTokens * IN_PRICE_PER_M + completionTokens * OUT_PRICE_PER_M) / 1_000_000
+```
+Only successful LLM calls incur cost. Threshold-filtered asks cost ~0 (embedding + DB only).
 
-## Limitations of this baseline
-- No run with the threshold disabled, so there is no controlled before/after comparison yet.
-- Small document set and only 10 queries.
-- Sequential requests only; no load test.
+Keep `IN_PRICE_PER_M` / `OUT_PRICE_PER_M` in sync with the provider when you re-baseline.
 
-## Next
-- TODO: log the distances of filtered documents to tune the threshold with more data.
-- TODO: repeat the baseline after chunking and compare.
-- TODO: run the module for 2 weeks in a test environment and check memory use, P95 latency and cost.
+## Soak test (memory, sustained P95, cost)
+
+Phase 1 assessment requires the module to run in a test environment without memory leaks, with P95 latency and per-query cost documented.
+
+### Tooling
+```bash
+# Short baseline (already done; re-run after changes)
+TOKEN=$TOKEN IN_PRICE_PER_M=0.15 OUT_PRICE_PER_M=0.60 yarn baseline
+
+# Soak helper (default ~30 min sequential load)
+TOKEN=$TOKEN IN_PRICE_PER_M=0.15 OUT_PRICE_PER_M=0.60 yarn soak
+
+# Longer / request-count modes
+DURATION_MIN=120 REQUESTS=2000 yarn soak          # ~2 hours
+DURATION_MIN=0 REQUESTS=500 CONCURRENCY=2 yarn soak
+```
+
+Outputs:
+- `soak-results.csv` — every sample
+- `soak-summary.md` — P50/P95/P99, avg cost, failure rate, memory checklist
+
+### Memory-leak verification procedure
+1. Note API process RSS / heap **before** the soak (`ps -o rss= -p $(pgrep -f "node.*dist/main")` or `docker stats`).
+2. Run soak (at least several hours; ideal intermittent load over ~2 weeks in a dedicated test env).
+3. Sample RSS every 5–10 minutes. Small GC fluctuations are normal; a steady climb without plateau is a leak signal.
+4. After load stops, allow a few minutes idle; RSS should return near the pre-soak baseline.
+5. Cross-check NestJS Observe (or your APM) for open handles, event-loop lag, heap growth.
+6. Record before/after numbers + the generated `soak-summary.md` as Phase 1 evidence.
+
+### Pass criteria (Phase 1 assessment)
+| Criterion | Target |
+| --------- | ------ |
+| Memory | No unbounded RSS/heap growth over multi-hour (or 2-week intermittent) run |
+| Failure rate under load | < 1% (excluding intentional disconnect tests) |
+| P95 latency | Same order of magnitude as short baseline (document the measured value) |
+| Per-query cost | Documented average + total from soak; still in the ~$0.07 / 1k-queries ballpark at current prices |
+
+## Later measurements (chunking / HNSW)
+
+Earlier notes after expanding the document set and adding HNSW (see ADR-0008 for full tables):
+
+- Prompt tokens rose when more chunks passed the threshold (larger corpus).
+- HNSW reduced vector search from ~66 ms sequential to ~2 ms index scan at ~20k rows; end-to-end stream P95 remained dominated by the chat model TTFT, not the DB.
+- Synthetic rows used for index benchmarks must be cleaned (`scripts/sql/cleanup-synthetic.sql`).
+
+## Next improvements
+- Log chunks-per-query to explain prompt-token variance.
+- Consider lower top-k or same-document dedupe if prompt size matters.
+- Log distances of filtered hits for threshold tuning.
+- Keep re-running baseline + soak after retrieval/prompt/model changes and paste updated numbers here.

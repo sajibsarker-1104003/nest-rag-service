@@ -18,7 +18,7 @@ Add `POST /ai/ask/stream`, protected by `JwtAuthGuard`, that streams the answer 
 ## Consequences
 - Lower time to first token for the user. Token usage and latency are logged for every streamed request.
 - NestJS `@Sse()` supports only GET, so the endpoint uses `@Res()` and writes events manually. The question is sent in a POST body.
-- Errors raised before the stream starts (auth, validation) are normal HTTP errors. Errors after it starts can only be sent as an `error` event.
+- Errors raised before the stream starts (auth, validation) are normal HTTP errors. Validation is done by the global `ValidationPipe` (`src/common/validation-pipe.ts`), which runs before the handler. Errors after the stream starts can only be sent as an `error` event, and they are also logged on the server.
 - Reverse proxies must not buffer the response; the endpoint sends `X-Accel-Buffering: no`.
 - With a reasoning model such as `openai/gpt-oss-120b`, the first token can arrive late because of reasoning time. `ttftMs` is close to `latencyMs`.
 - Swagger UI cannot show tokens arriving; use `curl -N`.

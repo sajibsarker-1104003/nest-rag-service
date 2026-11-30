@@ -7,6 +7,7 @@ export default definePrismaConfig({
     contract: './prisma/users/contract.prisma',
     migrations: { dir: './prisma/users/migrations' },
     db: {
+      connection: process.env.USERS_DATABASE_URL!,
     },
   }),
   skills: { check: false },

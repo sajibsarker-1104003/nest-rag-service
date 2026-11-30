@@ -15,4 +15,4 @@ After the pgvector search, drop every document whose cosine distance is greater 
 - The threshold depends on the embedding model and the documents. Changing either one needs a re-tune.
 - The margin is small: the highest on-topic distance seen was 0.411, against a threshold of 0.45. A rephrased question can be filtered by mistake.
 - The filter runs in application code after the query, so the database still scans for the 5 nearest rows. Moving it into SQL is possible later.
-- TODO: log the distances of filtered documents and tune the value on a larger evaluation set.
+- Future work: log the distances of filtered documents and tune the value on a larger evaluation set.
