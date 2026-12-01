@@ -7,7 +7,21 @@ Cost, latency and soak results for `POST /ai/ask/stream`.
 
 See [testing](testing.md) for how to run them.
 
-**Date of last documented short baseline:** 2026-11-19 (numbers below). Re-run after model, prompt, chunking or index changes and update this page.
+**Latest runs:** 2026-11-30 (chunking, HNSW). The detailed per-query tables below are from the first baseline (2026-11-19, before chunking). Re-run after model, prompt, chunking or index changes and update this page.
+
+## Run history
+Same 10 on-topic questions every time, one request at a time, local machine. P95 with 10 samples is the slowest query.
+
+| Run | Date | Eval | P50 | P95 | Avg cost / query | Notes |
+| --- | ---- | ---- | --- | --- | ---------------- | ----- |
+| Before chunking | 2026-11-19 | 19/20 (`before-chunking`) | 813 ms | 1285 ms | 0.000073 USD | One vector per document, small document set |
+| After chunking | 2026-11-30 | 20/20 (`after-chunking`) | 1043 ms | 1520 ms | 0.000098 USD | 12 eval documents, 18 chunks |
+| Before HNSW (20,018 chunks) | 2026-11-30 | 20/20 (`before-hnsw`) | 1058 ms | 1594 ms | n/a | Synthetic rows added; see [ADR-0008](adr/0008-hnsw-index.md) |
+| After HNSW (20,018 chunks) | 2026-11-30 | 19/20 (`after-hnsw`), 20/20 after scorer fix | 851 ms | 2522 ms | 0.000092 USD | Matches `baseline-results.csv`; avg latency 1107 ms, avg 255 prompt / 90 completion tokens. The slow query ("express delivery cost", 2522 ms) is chat model time |
+
+Cost for the first two rows and the latency of the before-HNSW row come from the earlier notes; only the last row can be recomputed from the `baseline-results.csv` in the repo.
+Eval result files: `eval/results/*.json`.
+
 
 ## Setup (short baseline)
 | Item | Value |

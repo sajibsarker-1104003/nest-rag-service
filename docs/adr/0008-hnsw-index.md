@@ -43,6 +43,6 @@ How to read the recall numbers:
 - Similarity search no longer scans the whole table, so query time grows much more slowly with the number of chunks.
 - Results are approximate. Recall must stay close to 1.0; re-check it when the data or the parameters change. Raising `hnsw.ef_search` trades speed for recall.
 - Inserts are slower and the index uses disk and memory. The build time and size are recorded above.
-- A filter in the same query (for example per-user document ownership, planned next) is applied after the index returns candidates. A selective filter can then return fewer than 5 rows. pgvector 0.8+ has `hnsw.iterative_scan` for this; check it when ownership is added.
+- A filter in the same query (per-user document ownership, added in [ADR-0009](0009-document-ownership.md)) is applied after the index returns candidates. A selective filter can then return fewer than 5 rows. pgvector 0.8+ has `hnsw.iterative_scan` for this; check it now that ownership exists, with several users.
 - The synthetic chunks are for measurement only. Remove them with `scripts/sql/cleanup-synthetic.sql`.
 - The index is not in the Prisma contract yet (see the open item above), so a new database has no index until `scripts/sql/hnsw-index.sql` is run.

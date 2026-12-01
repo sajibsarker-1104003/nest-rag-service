@@ -14,6 +14,9 @@ All settings come from environment variables. Copy `.env.example` to `.env` and 
 | EMBEDDING_MODEL | no | Embedding model; must output 1024 dimensions | deepvk/USER-bge-m3 |
 | CHAT_BASE_URL | no | OpenAI-compatible chat endpoint | https://api.groq.com/openai/v1 |
 | CHAT_MODEL | no | Chat model. Cost and latency numbers in [benchmarks](benchmarks.md) are for the default | openai/gpt-oss-120b |
+| EMBEDDING_TIMEOUT_MS | no | Timeout per embedding request, in ms | 10000 |
+| CHAT_TIMEOUT_MS | no | Timeout per chat request, in ms. For a stream this covers the whole response | 30000 |
+| LLM_MAX_RETRIES | no | Retries for embedding and chat calls (connection errors, 408, 409, 429, 5xx) | 2 |
 | RAG_MAX_DISTANCE | no | Maximum cosine distance for a document to be used as context. Lower is stricter | 0.45 |
 | RAG_CHUNK_SIZE | no | Maximum characters per chunk. Shorter documents stay one chunk | 500 |
 | RAG_CHUNK_OVERLAP | no | Sentences repeated at the start of the next chunk | 1 |

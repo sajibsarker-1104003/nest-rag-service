@@ -78,6 +78,9 @@ After changing the embedding model, the chunk settings or the index parameters, 
 | `401 Unauthorized` | Missing, wrong or expired token (tokens last 1 day) | Log in again |
 | `400 Bad Request` with a message list | Input failed validation (for example password under 8 characters, empty question) | Fix the request body |
 | Stream ends with `event: error` | The chat provider failed (key, model name, rate limit) | Read the `ask_stream failed:` line in the server log |
+| `503` with "... timed out" / "... unreachable" / "... rate limited" | Embedding server or chat provider failed after retries | Check the named service; raise `CHAT_TIMEOUT_MS` / `EMBEDDING_TIMEOUT_MS` if requests are just slow |
+| A user gets `No relevant documents found.` for another user's documents | Expected: documents are per user (ADR-0009) | Ingest with that user's token |
+| `yarn db:update` fails on the ownership migration (NOT NULL or foreign key) | Old rows without `userId`, or synthetic chunks with `documentId = 0` | Run `scripts/sql/reset-docs-before-ownership.sql` first (see [database](database.md)) |
 | Tokens arrive all at once | A reverse proxy buffers the response, or Swagger UI is used | Disable proxy buffering (the API already sends `X-Accel-Buffering: no`); use `curl -N` |
-| Slow similarity search on a large table | The HNSW index is missing (it is not created by `db:update`) | Run `scripts/sql/hnsw-index.sql` and check with `\di` |
+| Slow similarity search on a large table | The HNSW index is missing (it is not created by `db:update`, and `db:update` can drop it) | Run `scripts/sql/hnsw-index.sql` and check with `\di` |
 | HNSW build fails with a shared memory error | Parallel build needs more `/dev/shm` than Docker gives | The script already builds serially; keep `max_parallel_maintenance_workers = 0` or raise `shm_size` for the container |

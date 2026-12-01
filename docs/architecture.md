@@ -39,18 +39,20 @@ sequenceDiagram
   participant A as AiService
   participant E as Local embeddings
   participant D as Docs DB (pgvector)
-  C->>A: ingest(content, source?)
+  C->>A: ingest(userId from JWT, content, source?)
   A->>A: chunkText(content) -> N chunks
   A->>E: embed all N chunks (one request)
   E-->>A: N vectors (1024-dim)
   A->>A: verify count == N and dimension == 1024
-  A->>D: insert Document(content, source)
+  A->>D: BEGIN
+  A->>D: insert Document(userId, content, source)
   loop each chunk
-    A->>D: insert Chunk(documentId, chunkIndex, content, source, embedding)
+    A->>D: insert Chunk(documentId, userId, chunkIndex, content, source, embedding)
   end
+  A->>D: COMMIT (ROLLBACK on any error)
   A-->>C: { id, source, chunks: N }
 ```
-Embedding happens before any insert, so an embedding failure leaves nothing in the database. The inserts are not yet in one transaction (see [ADR-0007](adr/0007-document-chunking.md)).
+Embedding happens before any insert, so an embedding failure leaves nothing in the database. The inserts run in one transaction, so a database failure leaves nothing either.
 
 ## Query flow
 ```mermaid
@@ -60,10 +62,10 @@ sequenceDiagram
   participant E as Local embeddings
   participant D as Docs DB (pgvector)
   participant L as Chat model
-  C->>A: ask(question)
+  C->>A: ask(userId from JWT, question)
   A->>E: embed(question)
   E-->>A: query vector
-  A->>D: top 5 chunks by cosine distance (ascending)
+  A->>D: top 5 of this user's chunks by cosine distance (ascending)
   D-->>A: matches (chunk id, documentId, chunkIndex, source, content, distance)
   A->>A: drop matches with distance > RAG_MAX_DISTANCE
   alt no match left
@@ -115,6 +117,17 @@ sequenceDiagram
 
 Errors raised before the stream starts (missing or invalid JWT, validation) are normal HTTP error responses, not SSE events.
 
+## Ownership
+Every document and chunk has a `userId`. It comes from the JWT (`req.user.id`), never from the request body. Retrieval only searches the caller's chunks. See [ADR-0009](adr/0009-document-ownership.md).
+
+## Timeouts, retries and upstream errors
+| Call | Timeout | Retries |
+| ---- | ------- | ------- |
+| Embedding server | `EMBEDDING_TIMEOUT_MS` (10 s) | `LLM_MAX_RETRIES` (2) |
+| Chat provider | `CHAT_TIMEOUT_MS` (30 s) | `LLM_MAX_RETRIES` (2) |
+
+The OpenAI SDK retries connection errors, 408, 409, 429 and 5xx with exponential backoff. For a streamed answer only the initial request is retried; a stream that breaks halfway is not restarted. If the call still fails, `src/ai/llm-errors.ts` turns a timeout, connection error, rate limit or 5xx into `503 Service Unavailable` with a message naming the service (`/ai/ask`, `/ai/documents`), or into an SSE `error` event with that message (`/ai/ask/stream`). Other errors stay 500 / `stream failed`, so internal details are not sent to clients.
+
 ## Retrieval parameters
 | Parameter | Value |
 | --------- | ----- |
@@ -134,13 +147,14 @@ From the baseline runs (10 questions, see [benchmarks](benchmarks.md)):
 - Time to first token is close to total latency, because it includes embedding, the DB search and the model's reasoning time before the first token.
 
 ## Known limitations
-- Document and chunk inserts are not in one transaction, and `Chunk.documentId` has no foreign key yet (see [ADR-0007](adr/0007-document-chunking.md)).
+- The HNSW index filters by `userId` after the nearest-neighbour search. With many users, a user with few documents can get fewer than 5 matches (see [ADR-0009](adr/0009-document-ownership.md)).
+- Deleting a user does not delete their documents (separate databases).
+- The ownership migration (`userId` columns and the `Chunk` foreign key) is in `prisma/docs/contract.prisma`, but its migration folder is not in `prisma/docs/migrations/app/` yet. See [database](database.md#migration-status).
 - Several chunks of one document can be returned and sent as context; there is no deduplication.
 - Documents ingested before chunking have no chunks and must be re-ingested.
 - The distance threshold was chosen from a small test set. The highest on-topic distance seen (0.411) is close to the limit (0.45), so a rephrased question may be filtered by mistake. It has to be re-tuned when the embedding model or the documents change.
 - The distance filter runs in application code after the top-5 query, not in SQL.
 - The HNSW index is created with SQL (`scripts/sql/hnsw-index.sql`), not by a Prisma migration, so a fresh database has no index until the script is run (see [database](database.md) and [ADR-0008](adr/0008-hnsw-index.md)).
-- Documents have no owner, so all authenticated users share one document pool.
 - Any authenticated user can list, update and delete any user. There are no roles or ownership checks on `/user`.
 - `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` are required at startup (`app.module.ts` uses `getOrThrow`), so the app cannot run without a NestJS Observe link.
 - There is no rate limiting on the AI endpoints, so one user can spend the chat provider budget.

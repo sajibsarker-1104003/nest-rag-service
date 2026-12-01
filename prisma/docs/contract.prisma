@@ -6,22 +6,35 @@ types {
 
 model Document {
   id        Int            @id @default(autoincrement())
+  /// Owner: User.id in the users database. Different database, so no foreign key (ADR-0009).
+  userId    Int
   content   String
   /// Optional stable key for the document (for example "refund-policy").
   source    String?
   /// Legacy whole-document embedding. Not written since chunking (ADR-0007).
   embedding Embedding1024?
   createdAt DateTime       @default(now())
+
+  chunks Chunk[]
+
+  @@index([userId])
 }
 
 /// One piece of a Document. Retrieval searches chunks, not documents.
 model Chunk {
   id         Int            @id @default(autoincrement())
+  /// Deleting a Document deletes its chunks (ADR-0007).
   documentId Int
+  /// Copy of Document.userId so retrieval can filter by owner without a join (ADR-0009).
+  userId     Int
   chunkIndex Int
   content    String
   /// Copy of Document.source so retrieval needs no join.
   source     String?
   embedding  Embedding1024
   createdAt  DateTime       @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

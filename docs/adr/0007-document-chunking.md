@@ -30,7 +30,7 @@ The same run also showed that the retrieval metric was wrong: `Retrieval hit` co
 - Several chunks of the same document can appear in `sources`. They are all sent as context. Deduplication or merging neighbouring chunks is possible later.
 - Overlap stores some sentences twice. For the eval set this is 3 extra sentences per long document.
 - `Document.embedding` is no longer written. Documents ingested before this change have no chunks and are not found until they are re-ingested.
-- The document and its chunks are inserted one by one, not in a transaction. If an insert fails halfway, a document can be left with some of its chunks. Not done yet: wrap the inserts in one transaction.
-- There is no foreign key from `Chunk.documentId` to `Document.id` yet, so deleting a document does not delete its chunks. Not done yet: add the relation with cascade delete.
+- ~~The document and its chunks are inserted one by one, not in a transaction.~~ Done on 2026-12-01: the inserts run in one `db.transaction(...)`, so a failure leaves nothing behind ([ADR-0009](0009-document-ownership.md)).
+- ~~There is no foreign key from `Chunk.documentId` to `Document.id` yet.~~ Done on 2026-12-01: foreign key with `ON DELETE CASCADE` ([ADR-0009](0009-document-ownership.md)).
 - Character-based size is an approximation of tokens. 500 characters is about 100-130 tokens, far below the embedding model's limit.
 - The chunk size, the overlap and the distance threshold depend on each other. Re-run the eval after changing any of them.

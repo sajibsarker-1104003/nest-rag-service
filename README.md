@@ -15,12 +15,15 @@ Ingest text documents, split them into chunks, embed the chunks with a local mod
 - Similarity search with pgvector (cosine distance), an HNSW index ([ADR-0008](docs/adr/0008-hnsw-index.md)) and a distance threshold, so unrelated questions make no LLM call ([ADR-0006](docs/adr/0006-similarity-threshold.md))
 - Streaming answers over SSE, with token usage and latency in the final event ([ADR-0005](docs/adr/0005-sse-streaming.md))
 - Local embedding model, any OpenAI-compatible chat provider (Groq by default)
-- JWT authentication on all AI endpoints; request bodies validated with class-validator
+- JWT authentication on all AI endpoints; documents are private to the user who ingested them ([ADR-0009](docs/adr/0009-document-ownership.md))
+- Document and chunks stored in one transaction, chunks cascade-deleted with their document
+- Timeouts and retries on embedding and chat calls; provider outages return `503` instead of `500`
+- Request bodies validated with class-validator
 - 20-question evaluation set, cost/latency baseline (`yarn baseline`), and soak helper (`yarn soak`) for sustained P95 + memory checks
 
 ## Results
 
-Latest run (2026-11-30, details in [benchmarks](docs/benchmarks.md)):
+Chunking run (2026-11-30, run history and details in [benchmarks](docs/benchmarks.md)):
 
 | Metric | Value |
 | ------ | ----- |
@@ -62,6 +65,7 @@ docker compose up -d        # start both PostgreSQL + pgvector databases
 yarn install
 yarn contract:emit          # generate Prisma contracts
 yarn db:update              # apply migrations to both databases
+# upgrading an existing docs DB to per-user documents? see docs/database.md (ownership migration)
 # recommended: HNSW vector index (not part of the migrations, see docs/database.md)
 docker exec -i ai-phase1-analytics-postgres psql -U postgres -d analytics_db < scripts/sql/hnsw-index.sql
 yarn start:dev              # http://localhost:8080
@@ -76,7 +80,7 @@ The embedding server must be running at `EMBEDDING_BASE_URL` (default `http://lo
 | GET | `/health` | none | Liveness check |
 | POST | `/user/register` | none | Register a user (`email`, `password` of 8 to 72 characters, optional `name`) |
 | POST | `/user/login` | none | Log in, returns `access_token` (valid 1 day) |
-| POST | `/ai/documents` | JWT | Ingest a document (chunk, embed, store). Body: `content`, optional `source` |
+| POST | `/ai/documents` | JWT | Ingest a document for the signed-in user (chunk, embed, store). Body: `content`, optional `source` |
 | POST | `/ai/ask` | JWT | Ask a question, full answer in one JSON response |
 | POST | `/ai/ask/stream` | JWT | Ask a question, answer streamed over SSE |
 
@@ -113,22 +117,28 @@ See [docs/testing.md](docs/testing.md).
 - [Testing and evaluation](docs/testing.md)
 - [Benchmarks](docs/benchmarks.md)
 - [Operations](docs/operations.md)
-- Architecture decisions ([docs/adr/](docs/adr/)): [ADR-0001 pgvector](docs/adr/0001-use-pgvector.md), [0002 local embeddings](docs/adr/0002-local-embeddings.md), [0003 separate Prisma schemas](docs/adr/0003-separate-prisma-schemas.md), [0004 JWT authentication](docs/adr/0004-jwt-authentication.md), [0005 SSE streaming](docs/adr/0005-sse-streaming.md), [0006 similarity threshold](docs/adr/0006-similarity-threshold.md), [0007 document chunking](docs/adr/0007-document-chunking.md), [0008 HNSW index](docs/adr/0008-hnsw-index.md)
+- [Roadmap and status](docs/roadmap.md)
+- Architecture decisions ([docs/adr/](docs/adr/)): [ADR-0001 pgvector](docs/adr/0001-use-pgvector.md), [0002 local embeddings](docs/adr/0002-local-embeddings.md), [0003 separate Prisma schemas](docs/adr/0003-separate-prisma-schemas.md), [0004 JWT authentication](docs/adr/0004-jwt-authentication.md), [0005 SSE streaming](docs/adr/0005-sse-streaming.md), [0006 similarity threshold](docs/adr/0006-similarity-threshold.md), [0007 document chunking](docs/adr/0007-document-chunking.md), [0008 HNSW index](docs/adr/0008-hnsw-index.md), [0009 document ownership](docs/adr/0009-document-ownership.md)
 
 ## Roadmap
+
+Plan: 12-month AI Systems Engineer roadmap. This repository is **Phase 1** (AI backend integration). Full status, gaps and next steps: [docs/roadmap.md](docs/roadmap.md).
 
 - [x] RAG Q&A with pgvector
 - [x] SSE streaming
 - [x] Cost and latency baseline
 - [x] Similarity threshold
-- [x] Evaluation set
+- [x] Evaluation set (20 questions)
 - [x] Document chunking
 - [x] Vector index (HNSW)
 - [x] Request validation, health endpoint, required `JWT_SECRET`
-- [ ] Document ownership per user
-- [ ] Transaction for document + chunk inserts, and a foreign key from `Chunk` to `Document`
-- [x] Soak tooling + documented P95 latency & per-query cost ([docs/benchmarks.md](docs/benchmarks.md))
-- [ ] Two-week soak run in test env (execute `yarn soak` / intermittent load; attach RSS before/after + soak-summary.md)
+- [x] Document ownership per user
+- [x] Transaction for document + chunk inserts, and a foreign key from `Chunk` to `Document`
+- [x] Timeouts, retries and 503 on provider failures
+- [x] Soak tooling + documented P95 latency and per-query cost ([docs/benchmarks.md](docs/benchmarks.md))
+- [ ] Generate and commit the docs-DB migrations for chunking and ownership ([docs/database.md](docs/database.md#migration-status))
+- [ ] Two-week soak run in a test environment (RSS before/after + `soak-summary.md`)
+- [ ] Phase 2: task queue, OpenTelemetry tracing, tool use, evals on every change
 
 ## Contributing
 

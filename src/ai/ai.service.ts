@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { chunkText, type ChunkOptions } from './chunker.js';
+import { toUpstreamError } from './llm-errors.js';
 
 /** A retrieved chunk as reported to clients. `id` is the document id. */
 export type Source = {
@@ -37,16 +38,24 @@ export class AiService {
     @Inject(ConfigService) private config: ConfigService,
     @Inject(PrismaService) private prisma: PrismaService,
   ) {
+    // Timeouts and retries: the SDK retries connection errors, 408, 409, 429 and 5xx
+    // with exponential backoff. For a streamed answer only the initial request is retried.
+    const maxRetries = Number(this.config.get('LLM_MAX_RETRIES') ?? 2);
+
     // Local embedder (no API key needed)
     this.embeddingClient = new OpenAI({
       apiKey: 'not-needed',
       baseURL: this.config.get('EMBEDDING_BASE_URL') ?? 'http://localhost:8091/v1',
+      timeout: Number(this.config.get('EMBEDDING_TIMEOUT_MS') ?? 10_000),
+      maxRetries,
     });
 
     // Chat provider (Groq by default), OpenAI-compatible
     this.chatClient = new OpenAI({
       apiKey: this.config.getOrThrow('CHAT_API_KEY'),
       baseURL: this.config.get('CHAT_BASE_URL') ?? 'https://api.groq.com/openai/v1',
+      timeout: Number(this.config.get('CHAT_TIMEOUT_MS') ?? 30_000),
+      maxRetries,
     });
   }
 
@@ -68,11 +77,16 @@ export class AiService {
 
   /** Embed several texts in one request. Each vector must have 1024 dimensions. */
   private async embedMany(input: string[]): Promise<number[][]> {
-    const res = await this.embeddingClient.embeddings.create({
-      model: this.config.get('EMBEDDING_MODEL') ?? 'deepvk/USER-bge-m3',
-      input,
-      encoding_format: 'float',
-    });
+    let res: OpenAI.Embeddings.CreateEmbeddingResponse;
+    try {
+      res = await this.embeddingClient.embeddings.create({
+        model: this.config.get('EMBEDDING_MODEL') ?? 'deepvk/USER-bge-m3',
+        input,
+        encoding_format: 'float',
+      });
+    } catch (err) {
+      throw toUpstreamError(err, 'embedding');
+    }
     // Keep the input order even if the server returns items out of order.
     const vectors = [...res.data]
       .sort((a, b) => a.index - b.index)
@@ -95,14 +109,18 @@ export class AiService {
     return vector;
   }
 
-  /** pgvector similarity search over chunks, then drop chunks farther than maxDistance. */
-  private async retrieve(question: string, limit = 5) {
+  /**
+   * pgvector similarity search over the user's own chunks,
+   * then drop chunks farther than maxDistance.
+   */
+  private async retrieve(userId: number, question: string, limit = 5) {
     const queryVector = await this.embed(question);
 
-    // cosineDistance -> <=>, asc = closest first
+    // cosineDistance -> <=>, asc = closest first. Only this user's chunks (ADR-0009).
     const plan = this.prisma.docs.sql.public.Chunk
       .select('id', 'documentId', 'chunkIndex', 'source', 'content')
       .select('distance', (f, fns) => fns.cosineDistance(f.embedding, queryVector))
+      .where((f, fns) => fns.eq(f.userId, userId))
       .orderBy((f, fns) => fns.cosineDistance(f.embedding, queryVector), {
         direction: 'asc',
       })
@@ -139,50 +157,59 @@ export class AiService {
   }
 
   /**
-   * Store a document: split it into chunks, embed all chunks in one request,
-   * then insert the document and its chunks into the docs DB.
+   * Store a document for one user: split it into chunks, embed all chunks in one request,
+   * then insert the document and its chunks in one transaction.
    */
-  async ingest(content: string, source?: string) {
+  async ingest(userId: number, content: string, source?: string) {
     const pieces = chunkText(content, this.chunkOptions);
     if (!pieces.length) throw new Error('Document is empty after normalization');
 
     // Embed first, so a failing embedder does not leave a document without chunks.
     const vectors = await this.embedMany(pieces);
 
-    const document = await this.prisma.docs.orm.public.Document.create({
-      content,
-      source: source ?? null,
+    // One transaction: either the document and all its chunks are stored, or nothing is.
+    const document = await this.prisma.docs.transaction(async (tx) => {
+      const doc = await tx.orm.public.Document.create({
+        userId,
+        content,
+        source: source ?? null,
+      });
+      for (const [chunkIndex, piece] of pieces.entries()) {
+        await tx.orm.public.Chunk.create({
+          documentId: doc.id,
+          userId,
+          chunkIndex,
+          content: piece,
+          source: source ?? null,
+          embedding: vectors[chunkIndex],
+        });
+      }
+      return doc;
     });
 
-    // TODO: wrap document + chunk inserts in one transaction (see ADR-0007).
-    for (const [chunkIndex, piece] of pieces.entries()) {
-      await this.prisma.docs.orm.public.Chunk.create({
-        documentId: document.id,
-        chunkIndex,
-        content: piece,
-        source: source ?? null,
-        embedding: vectors[chunkIndex],
-      });
-    }
-
     this.logger.log(
-      `Ingested document id=${document.id} source=${source ?? '-'} chunks=${pieces.length}`,
+      `Ingested document id=${document.id} user=${userId} source=${source ?? '-'} chunks=${pieces.length}`,
     );
     return { id: document.id, source: source ?? null, chunks: pieces.length };
   }
 
   /** Retrieve similar docs and generate an answer with the chat model. */
-  async ask(question: string) {
-    const matches = await this.retrieve(question);
+  async ask(userId: number, question: string) {
+    const matches = await this.retrieve(userId, question);
 
     if (!matches.length) {
       return { answer: 'No relevant documents found.', sources: [] };
     }
 
-    const completion = await this.chatClient.chat.completions.create({
-      model: this.chatModel,
-      messages: this.buildMessages(matches, question),
-    });
+    let completion: OpenAI.Chat.Completions.ChatCompletion;
+    try {
+      completion = await this.chatClient.chat.completions.create({
+        model: this.chatModel,
+        messages: this.buildMessages(matches, question),
+      });
+    } catch (err) {
+      throw toUpstreamError(err, 'chat');
+    }
 
     return {
       answer: completion.choices[0]?.message?.content ?? '',
@@ -195,11 +222,12 @@ export class AiService {
    * Yields: sources -> token* -> done (with usage and latency).
    */
   async *askStream(
+    userId: number,
     question: string,
     signal?: AbortSignal,
   ): AsyncGenerator<AskStreamEvent> {
     const start = performance.now();
-    const matches = await this.retrieve(question);
+    const matches = await this.retrieve(userId, question);
 
     yield {
       type: 'sources',
@@ -215,15 +243,19 @@ export class AiService {
       return;
     }
 
-    const stream = await this.chatClient.chat.completions.create(
-      {
-        model: this.chatModel,
-        messages: this.buildMessages(matches, question),
-        stream: true,
-        stream_options: { include_usage: true },
-      },
-      { signal },
-    );
+    const stream = await this.chatClient.chat.completions
+      .create(
+        {
+          model: this.chatModel,
+          messages: this.buildMessages(matches, question),
+          stream: true,
+          stream_options: { include_usage: true },
+        },
+        { signal },
+      )
+      .catch((err: unknown) => {
+        throw toUpstreamError(err, 'chat');
+      });
 
     let ttftMs: number | undefined;
     let usage: { prompt_tokens?: number; completion_tokens?: number } | undefined;

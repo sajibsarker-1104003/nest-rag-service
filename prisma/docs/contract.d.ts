@@ -28,7 +28,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'ec1a904d07695b1085d810370c52a24579dffd1f9cd3896a3ea5cda772859a4e'>;
+  StorageHashBase<'04e68aae9e233982fcc1ade6bb3535ec39dff86660ab4d3c7ae4f5490aacaedf'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -323,7 +323,9 @@ export namespace Models {
     embedding: FieldOutputTypes['public']['Chunk']['embedding'];
     id: FieldOutputTypes['public']['Chunk']['id'];
     source: FieldOutputTypes['public']['Chunk']['source'];
-    readonly [RelationKeys]?: never;
+    userId: FieldOutputTypes['public']['Chunk']['userId'];
+    document: public_Document;
+    readonly [RelationKeys]?: 'document';
   };
   export type public_Document = {
     content: FieldOutputTypes['public']['Document']['content'];
@@ -331,7 +333,9 @@ export namespace Models {
     embedding: FieldOutputTypes['public']['Document']['embedding'];
     id: FieldOutputTypes['public']['Document']['id'];
     source: FieldOutputTypes['public']['Document']['source'];
-    readonly [RelationKeys]?: never;
+    userId: FieldOutputTypes['public']['Document']['userId'];
+    chunks: public_Chunk[];
+    readonly [RelationKeys]?: 'chunks';
   };
 }
 
@@ -411,11 +415,43 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly userId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
-              indexes: readonly [];
-              foreignKeys: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Chunk_documentId_idx_825ef746';
+                  readonly prefix: 'Chunk_documentId_idx';
+                  readonly columns: readonly ['documentId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Chunk_userId_idx_a489d58a';
+                  readonly prefix: 'Chunk_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Chunk';
+                    readonly columns: readonly ['documentId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Document';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
             };
             readonly Document: {
               columns: {
@@ -456,10 +492,23 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly userId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
-              indexes: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Document_userId_idx_a489d58a';
+                  readonly prefix: 'Document_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
               foreignKeys: readonly [];
             };
           };
@@ -518,8 +567,25 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly document: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Document';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['documentId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'Chunk';
               readonly namespaceId: 'public';
@@ -531,6 +597,7 @@ type ContractBase = Omit<
                 readonly embedding: { readonly column: 'embedding' };
                 readonly id: { readonly column: 'id' };
                 readonly source: { readonly column: 'source' };
+                readonly userId: { readonly column: 'userId' };
               };
             };
           };
@@ -564,8 +631,24 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly chunks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Chunk';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['documentId'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'Document';
               readonly namespaceId: 'public';
@@ -575,6 +658,7 @@ type ContractBase = Omit<
                 readonly embedding: { readonly column: 'embedding' };
                 readonly id: { readonly column: 'id' };
                 readonly source: { readonly column: 'source' };
+                readonly userId: { readonly column: 'userId' };
               };
             };
           };

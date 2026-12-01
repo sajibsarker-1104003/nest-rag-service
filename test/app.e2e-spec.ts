@@ -1,4 +1,4 @@
-import { INestApplication } from '@nestjs/common';
+import { type ExecutionContext, INestApplication, ServiceUnavailableException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
@@ -22,6 +22,7 @@ vi.mock('../src/prisma/prisma.service.js', () => ({ PrismaService: class {} }));
  */
 describe('HTTP layer (e2e, no external services)', () => {
   let app: INestApplication<App>;
+  const TEST_USER = { id: 7, email: 'owner@example.com', name: null };
 
   const aiMock = {
     ingest: vi.fn().mockResolvedValue({ id: 1, source: 'doc', chunks: 1 }),
@@ -39,7 +40,13 @@ describe('HTTP layer (e2e, no external services)', () => {
       providers: [AppService, { provide: AiService, useValue: aiMock }],
     })
       .overrideGuard(JwtAuthGuard)
-      .useValue({ canActivate: () => true })
+      .useValue({
+        // Acts like JwtStrategy.validate(): puts the signed-in user on the request.
+        canActivate: (ctx: ExecutionContext) => {
+          ctx.switchToHttp().getRequest().user = TEST_USER;
+          return true;
+        },
+      })
       .compile();
 
     app = moduleRef.createNestApplication();
@@ -62,7 +69,7 @@ describe('HTTP layer (e2e, no external services)', () => {
         .send({ question: '  How many days for a refund?  ' })
         .expect(201)
         .expect({ answer: 'ok', sources: [] });
-      expect(aiMock.ask).toHaveBeenCalledWith('How many days for a refund?');
+      expect(aiMock.ask).toHaveBeenCalledWith(TEST_USER.id, 'How many days for a refund?');
     });
 
     it.each([
@@ -76,6 +83,17 @@ describe('HTTP layer (e2e, no external services)', () => {
       await request(app.getHttpServer()).post('/ai/ask').send(body).expect(400);
       expect(aiMock.ask).not.toHaveBeenCalled();
     });
+
+    it('returns 503 when the chat provider is unavailable', async () => {
+      aiMock.ask.mockRejectedValueOnce(
+        new ServiceUnavailableException('The chat service timed out. Try again later.'),
+      );
+      const res = await request(app.getHttpServer())
+        .post('/ai/ask')
+        .send({ question: 'How long is delivery?' })
+        .expect(503);
+      expect(res.body.message).toContain('timed out');
+    });
   });
 
   describe('POST /ai/documents', () => {
@@ -84,7 +102,11 @@ describe('HTTP layer (e2e, no external services)', () => {
         .post('/ai/documents')
         .send({ content: 'Refunds within 30 days.', source: 'refund-policy' })
         .expect(201);
-      expect(aiMock.ingest).toHaveBeenCalledWith('Refunds within 30 days.', 'refund-policy');
+      expect(aiMock.ingest).toHaveBeenCalledWith(
+        TEST_USER.id,
+        'Refunds within 30 days.',
+        'refund-policy',
+      );
     });
 
     it.each([
@@ -119,6 +141,32 @@ describe('HTTP layer (e2e, no external services)', () => {
       expect(text).toContain('event: sources\ndata: []');
       expect(text).toContain('event: token\ndata: "Hello"');
       expect(text).toContain('event: done');
+      expect(aiMock.askStream).toHaveBeenCalledWith(
+        TEST_USER.id,
+        'How long is delivery?',
+        expect.any(AbortSignal),
+      );
+    });
+
+    it('sends the 503 reason as an error event when the provider fails mid-request', async () => {
+      aiMock.askStream.mockImplementationOnce(async function* () {
+        yield { type: 'sources', data: [] };
+        throw new ServiceUnavailableException('The chat service is unreachable. Try again later.');
+      });
+      const res = await request(app.getHttpServer())
+        .post('/ai/ask/stream')
+        .send({ question: 'How long is delivery?' })
+        .buffer(true)
+        .parse((r, cb) => {
+          let data = '';
+          r.setEncoding('utf8');
+          r.on('data', (chunk: string) => (data += chunk));
+          r.on('end', () => cb(null, data));
+        })
+        .expect(200);
+      expect(res.body as string).toContain(
+        'event: error\ndata: {"message":"The chat service is unreachable. Try again later."}',
+      );
     });
 
     it('returns a normal 400 (not an event stream) for an invalid question', async () => {
