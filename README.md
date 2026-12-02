@@ -45,7 +45,7 @@ flowchart LR
   API -->|context + question| LLM[Chat model]
 ```
 
-Details: [docs/architecture.md](docs/architecture.md)
+Details: [docs/architecture.md](docs/architecture.md) | Phase 1 Sign-off: [docs/phase1-signoff.md](docs/phase1-signoff.md)
 
 ## Tech stack
 

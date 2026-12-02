@@ -1,0 +1,201 @@
+i,ok,question,topDistance,promptTokens,completionTokens,ttftMs,latencyMs,costUsd,error,at
+0,1,"How many days do I have to get a refund?",0.246,370,89,806,855,0.000109,,2026-12-02T18:06:26.327Z
+1,1,"What happens after 30 days for refunds?",0.229,368,108,1305,1354,0.000120,,2026-12-02T18:06:27.563Z
+2,1,"How long does standard delivery take?",0.341,446,68,763,809,0.000108,,2026-12-02T18:06:29.137Z
+3,1,"How much extra is express delivery?",0.356,365,71,1203,1232,0.000097,,2026-12-02T18:06:30.165Z
+4,1,"What are the support hours?",0.297,136,106,754,803,0.000084,,2026-12-02T18:06:31.612Z
+5,1,"Which days is support available?",0.283,136,60,886,903,0.000056,,2026-12-02T18:06:32.634Z
+6,1,"What is the support email?",0.315,136,53,693,714,0.000052,,2026-12-02T18:06:33.754Z
+7,1,"Can I get store credit instead of a refund?",0.254,168,197,3102,3187,0.000143,,2026-12-02T18:06:34.681Z
+8,1,"Is express delivery available in Bangladesh?",0.260,283,93,2884,2946,0.000098,,2026-12-02T18:06:38.088Z
+9,1,"What time zone does support use?",0.411,137,60,2883,2916,0.000057,,2026-12-02T18:06:41.251Z
+10,1,"How many days do I have to get a refund?",0.246,370,88,3167,3204,0.000108,,2026-12-02T18:06:44.381Z
+11,1,"What happens after 30 days for refunds?",0.229,368,88,2768,2816,0.000108,,2026-12-02T18:06:47.800Z
+12,1,"How long does standard delivery take?",0.341,446,61,3048,3084,0.000103,,2026-12-02T18:06:50.831Z
+13,1,"How much extra is express delivery?",0.356,365,72,2794,2819,0.000098,,2026-12-02T18:06:54.128Z
+14,1,"What are the support hours?",0.297,136,93,2821,2869,0.000076,,2026-12-02T18:06:57.154Z
+15,1,"Which days is support available?",0.283,136,70,2763,2781,0.000062,,2026-12-02T18:07:00.234Z
+16,1,"What is the support email?",0.315,136,42,3043,3074,0.000046,,2026-12-02T18:07:03.229Z
+17,1,"Can I get store credit instead of a refund?",0.254,168,231,3255,3346,0.000164,,2026-12-02T18:07:06.519Z
+18,1,"Is express delivery available in Bangladesh?",0.260,283,93,2953,3019,0.000098,,2026-12-02T18:07:10.084Z
+19,1,"What time zone does support use?",0.411,137,74,2735,2746,0.000065,,2026-12-02T18:07:13.319Z
+20,1,"How many days do I have to get a refund?",0.246,370,96,2995,3033,0.000113,,2026-12-02T18:07:16.280Z
+21,1,"What happens after 30 days for refunds?",0.229,368,109,2999,3052,0.000121,,2026-12-02T18:07:19.531Z
+22,1,"How long does standard delivery take?",0.341,446,68,2854,2894,0.000108,,2026-12-02T18:07:22.798Z
+23,1,"How much extra is express delivery?",0.356,365,70,2911,2956,0.000097,,2026-12-02T18:07:25.916Z
+24,1,"What are the support hours?",0.297,136,74,3077,3133,0.000065,,2026-12-02T18:07:29.084Z
+25,1,"Which days is support available?",0.283,136,64,2821,2841,0.000059,,2026-12-02T18:07:32.430Z
+26,1,"What is the support email?",0.315,136,58,2858,2878,0.000055,,2026-12-02T18:07:35.492Z
+27,1,"Can I get store credit instead of a refund?",0.254,168,279,3326,3414,0.000193,,2026-12-02T18:07:38.583Z
+28,1,"Is express delivery available in Bangladesh?",0.260,283,96,3038,3113,0.000100,,2026-12-02T18:07:42.210Z
+29,1,"What time zone does support use?",0.411,137,66,2757,2792,0.000060,,2026-12-02T18:07:45.536Z
+30,1,"How many days do I have to get a refund?",0.246,370,106,3255,3298,0.000119,,2026-12-02T18:07:48.538Z
+31,1,"What happens after 30 days for refunds?",0.229,368,105,2712,2760,0.000118,,2026-12-02T18:07:52.049Z
+32,1,"How long does standard delivery take?",0.341,446,69,3037,3150,0.000108,,2026-12-02T18:07:55.021Z
+33,1,"How much extra is express delivery?",0.356,365,62,2779,2824,0.000092,,2026-12-02T18:07:58.378Z
+34,1,"What are the support hours?",0.297,136,110,2983,3032,0.000086,,2026-12-02T18:08:01.412Z
+35,1,"Which days is support available?",0.283,136,52,3059,3076,0.000052,,2026-12-02T18:08:04.657Z
+36,1,"What is the support email?",0.315,136,38,2885,2903,0.000043,,2026-12-02T18:08:07.946Z
+37,1,"Can I get store credit instead of a refund?",0.254,168,224,3518,3606,0.000160,,2026-12-02T18:08:11.060Z
+38,1,"Is express delivery available in Bangladesh?",0.260,283,89,2719,2761,0.000096,,2026-12-02T18:08:14.877Z
+39,1,"What time zone does support use?",0.411,137,72,2904,2925,0.000064,,2026-12-02T18:08:17.853Z
+40,1,"How many days do I have to get a refund?",0.246,370,76,2973,3011,0.000101,,2026-12-02T18:08:20.991Z
+41,1,"What happens after 30 days for refunds?",0.229,368,107,2967,3014,0.000119,,2026-12-02T18:08:24.229Z
+42,1,"How long does standard delivery take?",0.341,446,69,3230,3269,0.000108,,2026-12-02T18:08:27.456Z
+43,1,"How much extra is express delivery?",0.356,365,71,3108,3133,0.000097,,2026-12-02T18:08:30.938Z
+44,1,"What are the support hours?",0.297,136,72,2858,2906,0.000064,,2026-12-02T18:08:34.283Z
+45,1,"Which days is support available?",0.283,136,67,2718,2746,0.000061,,2026-12-02T18:08:37.400Z
+46,1,"What is the support email?",0.315,136,72,2767,2776,0.000064,,2026-12-02T18:08:40.359Z
+47,1,"Can I get store credit instead of a refund?",0.254,168,207,2858,2976,0.000149,,2026-12-02T18:08:43.346Z
+48,1,"Is express delivery available in Bangladesh?",0.260,283,84,2711,2770,0.000093,,2026-12-02T18:08:46.534Z
+49,1,"What time zone does support use?",0.411,137,67,2758,2779,0.000061,,2026-12-02T18:08:49.515Z
+50,1,"How many days do I have to get a refund?",0.246,370,94,3015,3061,0.000112,,2026-12-02T18:08:52.506Z
+51,1,"What happens after 30 days for refunds?",0.229,368,107,3614,3673,0.000119,,2026-12-02T18:08:55.778Z
+52,1,"How long does standard delivery take?",0.341,446,58,2868,2898,0.000102,,2026-12-02T18:08:59.665Z
+53,1,"How much extra is express delivery?",0.356,365,63,3817,3857,0.000093,,2026-12-02T18:09:02.776Z
+54,1,"What are the support hours?",0.297,136,75,990,1038,0.000065,,2026-12-02T18:09:06.838Z
+55,1,"Which days is support available?",0.283,136,69,2767,2785,0.000062,,2026-12-02T18:09:08.087Z
+56,1,"What is the support email?",0.315,136,45,2928,2948,0.000047,,2026-12-02T18:09:11.082Z
+57,1,"Can I get store credit instead of a refund?",0.254,168,181,3124,3213,0.000134,,2026-12-02T18:09:14.243Z
+58,1,"Is express delivery available in Bangladesh?",0.260,283,88,3424,3502,0.000095,,2026-12-02T18:09:17.667Z
+59,1,"What time zone does support use?",0.411,137,66,2738,2761,0.000060,,2026-12-02T18:09:21.379Z
+60,1,"How many days do I have to get a refund?",0.246,370,90,2852,2889,0.000110,,2026-12-02T18:09:24.352Z
+61,1,"What happens after 30 days for refunds?",0.229,368,103,3051,3101,0.000117,,2026-12-02T18:09:27.456Z
+62,1,"How long does standard delivery take?",0.341,446,70,2783,2808,0.000109,,2026-12-02T18:09:30.769Z
+63,1,"How much extra is express delivery?",0.356,365,67,3012,3051,0.000095,,2026-12-02T18:09:33.789Z
+64,1,"What are the support hours?",0.297,136,72,2836,2886,0.000064,,2026-12-02T18:09:37.050Z
+65,1,"Which days is support available?",0.283,136,62,2955,2972,0.000058,,2026-12-02T18:09:40.148Z
+66,1,"What is the support email?",0.315,136,45,2722,2741,0.000047,,2026-12-02T18:09:43.332Z
+67,1,"Can I get store credit instead of a refund?",0.254,168,145,3063,3152,0.000112,,2026-12-02T18:09:46.284Z
+68,1,"Is express delivery available in Bangladesh?",0.260,283,102,3016,3075,0.000104,,2026-12-02T18:09:49.647Z
+69,1,"What time zone does support use?",0.411,137,70,2910,2929,0.000063,,2026-12-02T18:09:52.932Z
+70,1,"How many days do I have to get a refund?",0.246,370,93,3063,3071,0.000111,,2026-12-02T18:09:56.072Z
+71,1,"What happens after 30 days for refunds?",0.229,368,104,2881,2932,0.000118,,2026-12-02T18:09:59.354Z
+72,1,"How long does standard delivery take?",0.341,446,62,3048,3096,0.000104,,2026-12-02T18:10:02.499Z
+73,1,"How much extra is express delivery?",0.356,365,61,2884,2941,0.000091,,2026-12-02T18:10:05.806Z
+74,1,"What are the support hours?",0.297,136,91,2838,2899,0.000075,,2026-12-02T18:10:08.958Z
+75,1,"Which days is support available?",0.283,136,64,3525,3535,0.000059,,2026-12-02T18:10:12.071Z
+76,1,"What is the support email?",0.315,136,47,2924,2946,0.000049,,2026-12-02T18:10:15.818Z
+77,1,"Can I get store credit instead of a refund?",0.254,168,196,2842,2929,0.000143,,2026-12-02T18:10:18.975Z
+78,1,"Is express delivery available in Bangladesh?",0.260,283,88,3083,3142,0.000095,,2026-12-02T18:10:22.115Z
+79,1,"What time zone does support use?",0.411,137,82,2786,2804,0.000070,,2026-12-02T18:10:25.468Z
+80,1,"How many days do I have to get a refund?",0.246,370,91,3011,3050,0.000110,,2026-12-02T18:10:28.484Z
+81,1,"What happens after 30 days for refunds?",0.229,368,105,3054,3112,0.000118,,2026-12-02T18:10:31.739Z
+82,1,"How long does standard delivery take?",0.341,446,68,2912,2948,0.000108,,2026-12-02T18:10:35.062Z
+83,1,"How much extra is express delivery?",0.356,365,61,3345,3451,0.000091,,2026-12-02T18:10:38.220Z
+84,1,"What are the support hours?",0.297,136,91,2795,2846,0.000075,,2026-12-02T18:10:41.883Z
+85,1,"Which days is support available?",0.283,136,68,3094,3113,0.000061,,2026-12-02T18:10:44.943Z
+86,1,"What is the support email?",0.315,136,45,2790,2813,0.000047,,2026-12-02T18:10:48.267Z
+87,1,"Can I get store credit instead of a refund?",0.254,168,272,3631,3723,0.000188,,2026-12-02T18:10:51.290Z
+88,1,"Is express delivery available in Bangladesh?",0.260,283,85,2760,2823,0.000093,,2026-12-02T18:10:55.224Z
+89,1,"What time zone does support use?",0.411,137,69,3087,3111,0.000062,,2026-12-02T18:10:58.260Z
+90,1,"How many days do I have to get a refund?",0.246,370,75,2951,2989,0.000101,,2026-12-02T18:11:01.583Z
+91,1,"What happens after 30 days for refunds?",0.229,368,108,2971,3019,0.000120,,2026-12-02T18:11:04.783Z
+92,1,"How long does standard delivery take?",0.341,446,68,2986,3012,0.000108,,2026-12-02T18:11:08.013Z
+93,1,"How much extra is express delivery?",0.356,365,63,2901,2942,0.000093,,2026-12-02T18:11:11.236Z
+94,1,"What are the support hours?",0.297,136,92,2955,3007,0.000076,,2026-12-02T18:11:14.389Z
+95,1,"Which days is support available?",0.283,136,61,2839,2856,0.000057,,2026-12-02T18:11:17.607Z
+96,1,"What is the support email?",0.315,136,42,2707,2746,0.000046,,2026-12-02T18:11:20.673Z
+97,1,"Can I get store credit instead of a refund?",0.254,168,185,2917,2999,0.000136,,2026-12-02T18:11:23.631Z
+98,1,"Is express delivery available in Bangladesh?",0.260,539,85,2638,2699,0.000132,,2026-12-02T18:11:26.841Z
+99,1,"What time zone does support use?",0.411,137,46,2871,2904,0.000048,,2026-12-02T18:11:29.751Z
+100,1,"How many days do I have to get a refund?",0.246,370,93,3007,3043,0.000111,,2026-12-02T18:11:32.869Z
+101,1,"What happens after 30 days for refunds?",0.229,368,106,3560,3843,0.000119,,2026-12-02T18:11:36.123Z
+102,1,"How long does standard delivery take?",0.341,446,73,2937,2979,0.000111,,2026-12-02T18:11:40.177Z
+103,1,"How much extra is express delivery?",0.356,365,60,1066,1110,0.000091,,2026-12-02T18:11:43.371Z
+104,1,"What are the support hours?",0.297,136,73,2686,2735,0.000064,,2026-12-02T18:11:44.695Z
+105,1,"Which days is support available?",0.283,136,71,3010,3020,0.000063,,2026-12-02T18:11:47.639Z
+106,1,"What is the support email?",0.315,136,76,2849,2864,0.000066,,2026-12-02T18:11:50.873Z
+107,1,"Can I get store credit instead of a refund?",0.254,168,256,3293,3399,0.000179,,2026-12-02T18:11:53.966Z
+108,1,"Is express delivery available in Bangladesh?",0.260,283,84,3034,3091,0.000093,,2026-12-02T18:11:57.577Z
+109,1,"What time zone does support use?",0.411,137,67,2770,2785,0.000061,,2026-12-02T18:12:00.887Z
+110,1,"How many days do I have to get a refund?",0.246,370,93,2790,2834,0.000111,,2026-12-02T18:12:03.883Z
+111,1,"What happens after 30 days for refunds?",0.229,368,96,3156,3199,0.000113,,2026-12-02T18:12:06.929Z
+112,1,"How long does standard delivery take?",0.341,446,51,3364,3386,0.000097,,2026-12-02T18:12:10.338Z
+113,1,"How much extra is express delivery?",0.356,365,64,2809,2833,0.000093,,2026-12-02T18:12:13.936Z
+114,1,"What are the support hours?",0.297,136,85,2669,2732,0.000071,,2026-12-02T18:12:16.979Z
+115,1,"Which days is support available?",0.283,136,59,2914,2925,0.000056,,2026-12-02T18:12:19.929Z
+116,1,"What is the support email?",0.315,136,40,2726,2742,0.000044,,2026-12-02T18:12:23.064Z
+117,1,"Can I get store credit instead of a refund?",0.254,168,267,3057,3105,0.000185,,2026-12-02T18:12:26.018Z
+118,1,"Is express delivery available in Bangladesh?",0.260,283,84,2930,3031,0.000093,,2026-12-02T18:12:29.334Z
+119,1,"What time zone does support use?",0.411,137,85,2973,3008,0.000072,,2026-12-02T18:12:32.576Z
+120,1,"How many days do I have to get a refund?",0.246,370,102,3043,3082,0.000117,,2026-12-02T18:12:35.794Z
+121,1,"What happens after 30 days for refunds?",0.229,368,108,3269,3327,0.000120,,2026-12-02T18:12:39.087Z
+122,1,"How long does standard delivery take?",0.341,446,71,2944,2973,0.000110,,2026-12-02T18:12:42.625Z
+123,1,"How much extra is express delivery?",0.356,365,61,2970,2996,0.000091,,2026-12-02T18:12:45.807Z
+124,1,"What are the support hours?",0.297,136,75,3100,3151,0.000065,,2026-12-02T18:12:49.014Z
+125,1,"Which days is support available?",0.283,136,79,3053,3077,0.000068,,2026-12-02T18:12:52.376Z
+126,1,"What is the support email?",0.315,136,47,2649,2685,0.000049,,2026-12-02T18:12:55.663Z
+127,1,"Can I get store credit instead of a refund?",0.254,168,248,3072,3163,0.000174,,2026-12-02T18:12:58.559Z
+128,1,"Is express delivery available in Bangladesh?",0.260,283,81,3200,3244,0.000091,,2026-12-02T18:13:01.932Z
+129,1,"What time zone does support use?",0.411,137,78,2925,2944,0.000067,,2026-12-02T18:13:05.386Z
+130,1,"How many days do I have to get a refund?",0.246,370,91,2925,2968,0.000110,,2026-12-02T18:13:08.546Z
+131,1,"What happens after 30 days for refunds?",0.229,368,97,3038,3096,0.000113,,2026-12-02T18:13:11.724Z
+132,1,"How long does standard delivery take?",0.341,446,69,2820,2848,0.000108,,2026-12-02T18:13:15.035Z
+133,1,"How much extra is express delivery?",0.356,365,64,2900,3035,0.000093,,2026-12-02T18:13:18.093Z
+134,1,"What are the support hours?",0.297,136,94,2798,2848,0.000077,,2026-12-02T18:13:21.339Z
+135,1,"Which days is support available?",0.283,136,81,3007,3025,0.000069,,2026-12-02T18:13:24.397Z
+136,1,"What is the support email?",0.315,136,46,2621,2653,0.000048,,2026-12-02T18:13:27.635Z
+137,1,"Can I get store credit instead of a refund?",0.254,168,210,3183,3279,0.000151,,2026-12-02T18:13:30.499Z
+138,1,"Is express delivery available in Bangladesh?",0.260,283,84,2841,2904,0.000093,,2026-12-02T18:13:33.990Z
+139,1,"What time zone does support use?",0.411,137,79,2981,2999,0.000068,,2026-12-02T18:13:37.100Z
+140,1,"How many days do I have to get a refund?",0.246,370,96,3056,3102,0.000113,,2026-12-02T18:13:40.309Z
+141,1,"What happens after 30 days for refunds?",0.229,368,105,2844,2924,0.000118,,2026-12-02T18:13:43.623Z
+142,1,"How long does standard delivery take?",0.341,446,69,2897,2925,0.000108,,2026-12-02T18:13:46.758Z
+143,1,"How much extra is express delivery?",0.356,365,72,2984,3033,0.000098,,2026-12-02T18:13:49.895Z
+144,1,"What are the support hours?",0.297,136,72,2672,2720,0.000064,,2026-12-02T18:13:53.141Z
+145,1,"Which days is support available?",0.283,136,68,2656,2672,0.000061,,2026-12-02T18:13:56.072Z
+146,1,"What is the support email?",0.315,136,71,2929,2953,0.000063,,2026-12-02T18:13:58.954Z
+147,1,"Can I get store credit instead of a refund?",0.254,168,198,3510,3596,0.000144,,2026-12-02T18:14:02.119Z
+148,1,"Is express delivery available in Bangladesh?",0.260,283,85,2959,3014,0.000093,,2026-12-02T18:14:05.926Z
+149,1,"What time zone does support use?",0.411,137,66,3319,3338,0.000060,,2026-12-02T18:14:09.151Z
+150,1,"How many days do I have to get a refund?",0.246,370,91,3073,3111,0.000110,,2026-12-02T18:14:12.701Z
+151,1,"What happens after 30 days for refunds?",0.229,368,105,3109,3157,0.000118,,2026-12-02T18:14:16.022Z
+152,1,"How long does standard delivery take?",0.341,446,68,2793,2807,0.000108,,2026-12-02T18:14:19.389Z
+153,1,"How much extra is express delivery?",0.356,365,60,2965,2990,0.000091,,2026-12-02T18:14:22.408Z
+154,1,"What are the support hours?",0.297,136,72,2981,3035,0.000064,,2026-12-02T18:14:25.609Z
+155,1,"Which days is support available?",0.283,136,67,2938,2955,0.000061,,2026-12-02T18:14:28.856Z
+156,1,"What is the support email?",0.315,136,81,3019,3042,0.000069,,2026-12-02T18:14:32.028Z
+157,1,"Can I get store credit instead of a refund?",0.254,168,272,3289,3379,0.000188,,2026-12-02T18:14:35.277Z
+158,1,"Is express delivery available in Bangladesh?",0.260,539,85,2941,3002,0.000132,,2026-12-02T18:14:38.867Z
+159,1,"What time zone does support use?",0.411,137,84,3012,3026,0.000071,,2026-12-02T18:14:42.078Z
+160,1,"How many days do I have to get a refund?",0.246,370,73,2947,2986,0.000099,,2026-12-02T18:14:45.316Z
+161,1,"What happens after 30 days for refunds?",0.229,368,103,2863,2922,0.000117,,2026-12-02T18:14:48.513Z
+162,1,"How long does standard delivery take?",0.341,446,73,3029,3071,0.000111,,2026-12-02T18:14:51.644Z
+163,1,"How much extra is express delivery?",0.356,365,63,2977,3008,0.000093,,2026-12-02T18:14:54.929Z
+164,1,"What are the support hours?",0.297,136,73,2825,2883,0.000064,,2026-12-02T18:14:58.169Z
+165,1,"Which days is support available?",0.283,136,62,2903,2918,0.000058,,2026-12-02T18:15:01.261Z
+166,1,"What is the support email?",0.315,136,47,2844,2890,0.000049,,2026-12-02T18:15:04.388Z
+167,1,"Can I get store credit instead of a refund?",0.254,168,177,2941,3029,0.000131,,2026-12-02T18:15:07.488Z
+168,1,"Is express delivery available in Bangladesh?",0.260,283,89,3070,3125,0.000096,,2026-12-02T18:15:10.729Z
+169,1,"What time zone does support use?",0.411,137,62,2906,2916,0.000058,,2026-12-02T18:15:14.065Z
+170,1,"How many days do I have to get a refund?",0.246,370,98,2861,2903,0.000114,,2026-12-02T18:15:17.190Z
+171,1,"What happens after 30 days for refunds?",0.229,368,99,4519,4561,0.000115,,2026-12-02T18:15:20.305Z
+172,1,"How long does standard delivery take?",0.341,446,69,544,582,0.000108,,2026-12-02T18:15:25.078Z
+173,1,"How much extra is express delivery?",0.356,365,63,3808,3838,0.000093,,2026-12-02T18:15:25.870Z
+174,1,"What are the support hours?",0.297,136,91,733,781,0.000075,,2026-12-02T18:15:29.920Z
+175,1,"Which days is support available?",0.283,136,74,2823,2840,0.000065,,2026-12-02T18:15:30.915Z
+176,1,"What is the support email?",0.315,136,45,2968,2990,0.000047,,2026-12-02T18:15:33.972Z
+177,1,"Can I get store credit instead of a refund?",0.254,168,219,3073,3164,0.000157,,2026-12-02T18:15:37.174Z
+178,1,"Is express delivery available in Bangladesh?",0.260,283,86,3588,3649,0.000094,,2026-12-02T18:15:40.549Z
+179,1,"What time zone does support use?",0.411,137,56,2711,2739,0.000054,,2026-12-02T18:15:44.410Z
+180,1,"How many days do I have to get a refund?",0.246,370,90,3214,3260,0.000110,,2026-12-02T18:15:47.359Z
+181,1,"What happens after 30 days for refunds?",0.229,368,105,2809,2857,0.000118,,2026-12-02T18:15:50.829Z
+182,1,"How long does standard delivery take?",0.341,446,71,2868,2907,0.000110,,2026-12-02T18:15:53.897Z
+183,1,"How much extra is express delivery?",0.356,365,73,3337,3366,0.000099,,2026-12-02T18:15:57.018Z
+184,1,"What are the support hours?",0.297,136,76,3518,3571,0.000066,,2026-12-02T18:16:00.594Z
+185,1,"Which days is support available?",0.283,136,77,3034,3051,0.000067,,2026-12-02T18:16:04.374Z
+186,1,"What is the support email?",0.315,136,47,3598,3621,0.000049,,2026-12-02T18:16:07.639Z
+187,1,"Can I get store credit instead of a refund?",0.254,168,240,3041,3143,0.000169,,2026-12-02T18:16:11.472Z
+188,1,"Is express delivery available in Bangladesh?",0.260,283,108,2941,3011,0.000107,,2026-12-02T18:16:14.826Z
+189,1,"What time zone does support use?",0.411,137,66,2891,2910,0.000060,,2026-12-02T18:16:18.048Z
+190,1,"How many days do I have to get a refund?",0.246,370,94,2788,2831,0.000112,,2026-12-02T18:16:21.174Z
+191,1,"What happens after 30 days for refunds?",0.229,368,107,2970,3018,0.000119,,2026-12-02T18:16:24.221Z
+192,1,"How long does standard delivery take?",0.341,446,70,2967,2992,0.000109,,2026-12-02T18:16:27.450Z
+193,1,"How much extra is express delivery?",0.356,365,63,4024,4072,0.000093,,2026-12-02T18:16:30.665Z
+194,1,"What are the support hours?",0.297,136,71,1367,1424,0.000063,,2026-12-02T18:16:34.946Z
+195,1,"Which days is support available?",0.283,136,90,4028,4069,0.000074,,2026-12-02T18:16:36.583Z
+196,1,"What is the support email?",0.315,136,41,793,801,0.000045,,2026-12-02T18:16:40.864Z
+197,1,"Can I get store credit instead of a refund?",0.254,168,204,3141,3246,0.000148,,2026-12-02T18:16:41.874Z
+198,1,"Is express delivery available in Bangladesh?",0.260,539,84,2670,2730,0.000131,,2026-12-02T18:16:45.327Z
+199,1,"What time zone does support use?",0.411,137,87,3126,3164,0.000073,,2026-12-02T18:16:48.263Z

@@ -1,14 +1,14 @@
 group,question,topDistance,promptTokens,completionTokens,ttftMs,latencyMs,costUsd
-on,"How many days do I have to get a refund?",0.246,370,102,741,783,0.000117
-on,"What happens after 30 days for refunds?",0.229,368,109,1023,1089,0.000121
-on,"How long does standard delivery take?",0.341,446,69,1070,1384,0.000108
-on,"How much extra is express delivery?",0.356,365,65,2491,2522,0.000094
-on,"What are the support hours?",0.297,136,92,678,729,0.000076
-on,"Which days is support available?",0.283,136,63,739,751,0.000058
-on,"What is the support email?",0.315,136,34,828,851,0.000041
-on,"Can I get store credit instead of a refund?",0.254,168,199,936,1045,0.000145
-on,"Is express delivery available in Bangladesh?",0.260,283,97,778,843,0.000101
-on,"What time zone does support use?",0.411,137,67,1057,1075,0.000061
+on,"How many days do I have to get a refund?",0.246,370,89,1222,1277,0.000109
+on,"What happens after 30 days for refunds?",0.229,368,89,883,927,0.000109
+on,"How long does standard delivery take?",0.341,446,70,812,818,0.000109
+on,"How much extra is express delivery?",0.356,365,75,848,875,0.000100
+on,"What are the support hours?",0.297,136,71,734,784,0.000063
+on,"Which days is support available?",0.283,136,73,857,869,0.000064
+on,"What is the support email?",0.315,136,47,888,912,0.000049
+on,"Can I get store credit instead of a refund?",0.254,168,173,1133,1213,0.000129
+on,"Is express delivery available in Bangladesh?",0.260,283,86,776,835,0.000094
+on,"What time zone does support use?",0.411,137,69,763,786,0.000062
 off,"What is the capital of France?",,,,,,
 off,"Who won the 2022 World Cup?",,,,,,
 off,"How do I bake a chocolate cake?",,,,,,

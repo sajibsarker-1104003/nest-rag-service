@@ -7,7 +7,7 @@ Cost, latency and soak results for `POST /ai/ask/stream`.
 
 See [testing](testing.md) for how to run them.
 
-**Latest runs:** 2026-11-30 (chunking, HNSW). The detailed per-query tables below are from the first baseline (2026-11-19, before chunking). Re-run after model, prompt, chunking or index changes and update this page.
+**Latest runs:** 2026-12-03 (local eval `phase1-local`, baseline, and 200-request soak). The detailed per-query tables below are from the first baseline (2026-11-19, before chunking). Re-run after model, prompt, chunking or index changes and update this page.
 
 ## Run history
 Same 10 on-topic questions every time, one request at a time, local machine. P95 with 10 samples is the slowest query.
@@ -140,3 +140,10 @@ Earlier notes after expanding the document set and adding HNSW (see ADR-0008 for
 - Consider lower top-k or same-document dedupe if prompt size matters.
 - Log distances of filtered hits for threshold tuning.
 - Keep re-running baseline + soak after retrieval/prompt/model changes and paste updated numbers here.
+
+
+## Local 200-Request Soak & Baseline Run (2026-12-03)
+
+- **Eval (`phase1-local`):** `20/20` overall (`15/15` on-topic, `5/5` off-topic, `15/15` retrieval hit), P50 `915 ms`, P95 `1345 ms`.
+- **Baseline (`baseline-results.csv`):** `10/10` queries ok, P50 `869 ms`, P95 `1277 ms`, avg `255` prompt / `84` completion tokens, avg cost `$0.000089` / query.
+- **Soak (`soak-summary.md`, 200 requests, concurrency 1, interval 200 ms):** `200/200` completed (`0.00%` failure rate) in `10.42 min`, P50 `2989 ms`, P95 `3606 ms`, P99 `4069 ms`, avg latency `2913 ms`, avg `258` prompt / `91` completion tokens, avg cost `$0.000093` / query, total estimated cost `$0.0187`.

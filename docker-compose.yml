@@ -37,6 +37,27 @@ services:
       retries: 5
       start_period: 30s
 
+  api:
+    profiles: ["full"]
+    build: .
+    container_name: ai-phase1-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      USERS_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/ai_phase1?schema=public
+      DOCS_DATABASE_URL: postgresql://postgres:postgres@analytics-postgres:5432/analytics_db?schema=public
+      EMBEDDING_BASE_URL: http://host.docker.internal:8091/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      analytics-postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:
   analytics_pgdata:

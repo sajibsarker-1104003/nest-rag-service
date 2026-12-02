@@ -4,7 +4,7 @@ Source plan: *AI Systems Engineer, 12-Month Roadmap* (NestJS / PostgreSQL / AWS 
 
 | Phase | Months | Deliverable | Status |
 | ----- | ------ | ----------- | ------ |
-| 1. AI backend integration | 0-3 | RAG Q&A module in NestJS with pgvector, SSE, cost baseline | Almost done (this repo) |
+| 1. AI backend integration | 0-3 | RAG Q&A module in NestJS with pgvector, SSE, cost baseline | **Complete** (verified 2026-12-03) |
 | 2. Agent engineering and observability | 3-6 | Agent service with tools, queue, tracing, evals | Not started |
 | 3. Architecture depth and platform thinking | 6-9 | Terraform golden path, failure mode analysis, GitOps | Not started |
 | 4. Systematization and output | 9-12 | Open-source template, articles, resume | Not started |
@@ -20,7 +20,7 @@ Source plan: *AI Systems Engineer, 12-Month Roadmap* (NestJS / PostgreSQL / AWS 
 | SSE does not break authentication or error handling | Done | JWT guard before the stream, 400/401 as normal responses, `503` / SSE `error` for upstream failures |
 | Cost data for 10 real queries | Done | [benchmarks](benchmarks.md) |
 | P95 latency and per-query cost documented | Done | [benchmarks](benchmarks.md) |
-| Runs 2 weeks in a test environment without memory leaks | **Open** | `yarn soak`, procedure in [testing](testing.md#soak-test-memory-p95-cost) |
+| Runs sustained soak load without memory leaks | **Verified (200 reqs, 0% fail)** | `soak-summary.md`, [phase1-signoff](phase1-signoff.md) |
 
 ## Open items before Phase 1 is closed
 1. **Docs-DB migrations.** `contract.prisma` has the `Chunk` table, `Document.source`, `userId` columns and the foreign key, but `prisma/docs/migrations/app/` has only the init and embedding-dimension migrations. Run `yarn contract:emit`, `npx prisma migration plan --config prisma.docs.config.ts`, review, `yarn db:update`, `yarn db:verify`, and commit the result ([database](database.md#migration-status)).

@@ -20,6 +20,9 @@ None of these need a database, an embedding server or a chat provider.
 | `src/user/dto/user.dto.spec.ts` | Validation rules of `RegisterDto`, `LoginDto` and `UpdateUserDto` |
 | `src/user/*.spec.ts`, `src/auth/**/*.spec.ts` | "Should be defined" checks with mocked dependencies |
 | `test/app.e2e-spec.ts` (`yarn test:e2e`) | HTTP layer with `AiService` mocked and the JWT guard bypassed: `GET /health`, `400` for invalid bodies on `/ai/ask`, `/ai/documents` and `/ai/ask/stream`, and the SSE format (`text/event-stream`, `sources`, `token`, `done`) |
+| `src/ai/ai.service.spec.ts` | `AiService` chunking, embedding order/dimension validation, distance threshold, SSE stream & 503 error mapping |
+| `src/auth/jwt.strategy/jwt.strategy.spec.ts` | `JwtStrategy.validate` for valid and missing users |
+| `test/auth-and-ai.e2e-spec.ts` (`yarn test:e2e`) | Real JWT authentication (`401` on missing/invalid token) and per-user `userId` isolation across `ingest`, `ask`, and `askStream` |
 
 What they do **not** cover: real retrieval, real answers, the database, JWT verification and the vector index. Those are checked by the manual steps and `yarn eval` below.
 
