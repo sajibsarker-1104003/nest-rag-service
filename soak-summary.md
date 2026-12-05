@@ -1,13 +1,13 @@
 # Soak test summary
 
-Generated: 2026-12-02T18:16:51.640Z
+Generated: 2026-12-05T15:23:33.332Z
 
 ## Config
 | Item | Value |
 | ---- | ----- |
 | URL | http://localhost:8080/ai/ask/stream |
 | Duration (min) | n/a (request-count mode) |
-| Max requests | 200 |
+| Max requests | 5 |
 | Concurrency | 1 |
 | Interval between requests (ms) | 200 |
 | Input price ($/1M) | 0.15 |
@@ -16,19 +16,19 @@ Generated: 2026-12-02T18:16:51.640Z
 ## Results
 | Metric | Value |
 | ------ | ----- |
-| Elapsed | 10.42 min |
-| Completed | 200 |
-| OK | 200 |
+| Elapsed | 0.10 min |
+| Completed | 5 |
+| OK | 5 |
 | Failures | 0 |
 | Failure rate | 0.00% |
-| P50 latency | 2989 ms |
-| P95 latency | 3606 ms |
-| P99 latency | 4069 ms |
-| Avg latency | 2913 ms |
-| Avg prompt tokens | 258 |
-| Avg completion tokens | 91 |
-| Avg cost / query | $0.000093 |
-| Total estimated cost | $0.0187 |
+| P50 latency | 995 ms |
+| P95 latency | 1206 ms |
+| P99 latency | 1206 ms |
+| Avg latency | 1032 ms |
+| Avg prompt tokens | 337 |
+| Avg completion tokens | 86 |
+| Avg cost / query | $0.000102 |
+| Total estimated cost | $0.0005 |
 
 ## Memory-leak checklist (manual, required for Phase 1 assessment)
 1. Before the soak: note RSS / heap of the API process (`ps -o rss= -p <pid>` or `docker stats`).

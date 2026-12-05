@@ -54,13 +54,13 @@ Details: [docs/architecture.md](docs/architecture.md) | Phase 1 Sign-off: [docs/
 - Local embedding model: deepvk/USER-bge-m3 (1024 dimensions), OpenAI-compatible server
 - Chat: any OpenAI-compatible provider (Groq by default, `openai/gpt-oss-120b`)
 - JWT authentication (Passport), class-validator
-- NestJS Observe for traces, errors and logs
+- NestJS Observe for traces, errors and logs (optional)
 - Vitest, oxlint, Prettier, Docker Compose
 
 ## Quick start
 
 ```bash
-cp .env.example .env        # fill in JWT_SECRET, CHAT_API_KEY and the Observe keys, see docs/configuration.md
+cp .env.example .env        # fill in JWT_SECRET and CHAT_API_KEY, see docs/configuration.md
 docker compose up -d        # start both PostgreSQL + pgvector databases
 yarn install
 yarn contract:emit          # generate Prisma contracts
@@ -71,7 +71,7 @@ docker exec -i ai-phase1-analytics-postgres psql -U postgres -d analytics_db < s
 yarn start:dev              # http://localhost:8080
 ```
 
-The embedding server must be running at `EMBEDDING_BASE_URL` (default `http://localhost:8091/v1`). The app does not start if `JWT_SECRET`, `CHAT_API_KEY` or the Observe keys are missing. More on running and troubleshooting: [docs/operations.md](docs/operations.md).
+The embedding server must be running at `EMBEDDING_BASE_URL` (default `http://localhost:8091/v1`). The app does not start if `JWT_SECRET` or `CHAT_API_KEY` is missing. The NestJS Observe keys are optional (telemetry is off without them). More on running and troubleshooting: [docs/operations.md](docs/operations.md).
 
 ## API overview
 
@@ -105,6 +105,7 @@ TOKEN=$TOKEN IN_PRICE_PER_M=0.15 OUT_PRICE_PER_M=0.60 yarn soak       # sustaine
 ```
 
 Documented P50/P95 latency and per-query cost: [docs/benchmarks.md](docs/benchmarks.md).  
+Step-by-step local run: [docs/local-testing.md](docs/local-testing.md).  
 Soak / memory-leak procedure: [docs/testing.md](docs/testing.md#soak-test-memory-p95-cost) and [docs/operations.md](docs/operations.md).
 
 See [docs/testing.md](docs/testing.md).
@@ -114,6 +115,9 @@ See [docs/testing.md](docs/testing.md).
 - [Architecture](docs/architecture.md)
 - [Configuration](docs/configuration.md)
 - [Database](docs/database.md)
+- [Local testing guide](docs/local-testing.md)
+- [Two-week soak setup](docs/soak-2week.md)
+- [Phase 2 plan](docs/phase2-plan.md)
 - [Testing and evaluation](docs/testing.md)
 - [Benchmarks](docs/benchmarks.md)
 - [Operations](docs/operations.md)
@@ -122,7 +126,7 @@ See [docs/testing.md](docs/testing.md).
 
 ## Roadmap
 
-Plan: 12-month AI Systems Engineer roadmap. This repository is **Phase 1** (AI backend integration). Full status, gaps and next steps: [docs/roadmap.md](docs/roadmap.md).
+Plan: 12-month AI Systems Engineer roadmap. This repository is **Phase 1** (AI backend integration). Full status, gaps and next steps: [docs/roadmap.md](docs/roadmap.md). Next: Phase 2, see [docs/phase2-plan.md](docs/phase2-plan.md).
 
 - [x] RAG Q&A with pgvector
 - [x] SSE streaming
@@ -136,9 +140,10 @@ Plan: 12-month AI Systems Engineer roadmap. This repository is **Phase 1** (AI b
 - [x] Transaction for document + chunk inserts, and a foreign key from `Chunk` to `Document`
 - [x] Timeouts, retries and 503 on provider failures
 - [x] Soak tooling + documented P95 latency and per-query cost ([docs/benchmarks.md](docs/benchmarks.md))
-- [ ] Generate and commit the docs-DB migrations for chunking and ownership ([docs/database.md](docs/database.md#migration-status))
+- [x] Docs-DB migrations for chunking and ownership ([docs/database.md](docs/database.md#migration-status))
 - [ ] Two-week soak run in a test environment (RSS before/after + `soak-summary.md`)
-- [ ] Phase 2: task queue, OpenTelemetry tracing, tool use, evals on every change
+- [ ] Roles on `/user`, rate limiting, multi-user retrieval check ([docs/roadmap.md](docs/roadmap.md#open-items-before-phase-1-is-fully-closed))
+- [ ] Phase 2: task queue, OpenTelemetry tracing, tool use and agent loop, evals on every change ([docs/phase2-plan.md](docs/phase2-plan.md))
 
 ## Contributing
 

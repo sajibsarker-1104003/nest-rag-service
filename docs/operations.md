@@ -24,7 +24,7 @@ Start order for a first run:
 4. Create the vector index: `docker exec -i ai-phase1-analytics-postgres psql -U postgres -d analytics_db < scripts/sql/hnsw-index.sql`.
 5. `yarn start:dev` (loads `.env`).
 
-For a production-style run use `yarn build`, then `node --env-file .env dist/main`. `yarn start:prod` alone does not load `.env` (see [configuration](configuration.md#loading-the-env-file)). There is no Dockerfile for the API yet.
+For a production-style run use `yarn build`, then `node --env-file .env dist/main`. `yarn start:prod` alone does not load `.env` (see [configuration](configuration.md#loading-the-env-file)). The API also has a `Dockerfile` and a compose profile: `docker compose --profile full up -d --build api` (see [local-testing](local-testing.md#10-run-the-api-in-docker-optional)).
 
 ## Health checks
 - `GET /health` returns `{ "status": "ok" }`. It is a liveness check only: it does not touch the databases, the embedding server or the chat provider.
@@ -68,7 +68,7 @@ After changing the embedding model, the chunk settings or the index parameters, 
 ## Troubleshooting
 | Symptom | Likely cause | Fix |
 | ------- | ------------ | --- |
-| App stops at startup with an error that names a configuration key | A required variable is missing (`JWT_SECRET`, `CHAT_API_KEY`, `OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`) | Set it in `.env` (see `.env.example`) |
+| App stops at startup with an error that names a configuration key | A required variable is missing (`JWT_SECRET`, `CHAT_API_KEY`, the database URLs) | Set it in `.env` (see `.env.example`) |
 | Prisma cannot connect, or `yarn db:update` fails | Containers not healthy, or the wrong port in the URL | `docker compose ps`; users DB is port 5432, docs DB is port 5433 |
 | `node dist/main` fails because a database URL is undefined | `.env` is not loaded by `start:prod` | Use `node --env-file .env dist/main`, or set the variables in the environment |
 | Ingest or ask returns 500 and the log shows connection refused on port 8091 | Embedding server is not running | Start it, or fix `EMBEDDING_BASE_URL` |

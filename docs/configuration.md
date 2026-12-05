@@ -8,7 +8,7 @@ All settings come from environment variables. Copy `.env.example` to `.env` and 
 | DOCS_DATABASE_URL | yes | PostgreSQL with pgvector for documents (Docker Compose: `analytics-postgres`, port 5433) | none |
 | JWT_SECRET | yes | Secret used to sign JWTs; use a long random value (`openssl rand -hex 32`). The app does not start without it | none |
 | CHAT_API_KEY | yes | API key for the chat provider | none |
-| OBSERVE_APP_KEY / OBSERVE_APP_SECRET | yes | NestJS Observe telemetry. `app.module.ts` reads them with `getOrThrow`, so the app does not start without them. `npx @nestjs/observe link` writes them | none |
+| OBSERVE_APP_KEY / OBSERVE_APP_SECRET | no | NestJS Observe telemetry. `app.module.ts` adds `ObserveModule` only when both are set; without them the app runs with telemetry off. `npx @nestjs/observe link` writes them | none |
 | PORT | no | HTTP port | 8080 (set in `.env.example`) |
 | EMBEDDING_BASE_URL | no | OpenAI-compatible embeddings server | http://localhost:8091/v1 |
 | EMBEDDING_MODEL | no | Embedding model; must output 1024 dimensions | deepvk/USER-bge-m3 |

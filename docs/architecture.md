@@ -149,13 +149,13 @@ From the baseline runs (10 questions, see [benchmarks](benchmarks.md)):
 ## Known limitations
 - The HNSW index filters by `userId` after the nearest-neighbour search. With many users, a user with few documents can get fewer than 5 matches (see [ADR-0009](adr/0009-document-ownership.md)).
 - Deleting a user does not delete their documents (separate databases).
-- The ownership migration (`userId` columns and the `Chunk` foreign key) is in `prisma/docs/contract.prisma`, but its migration folder is not in `prisma/docs/migrations/app/` yet. See [database](database.md#migration-status).
 - Several chunks of one document can be returned and sent as context; there is no deduplication.
 - Documents ingested before chunking have no chunks and must be re-ingested.
 - The distance threshold was chosen from a small test set. The highest on-topic distance seen (0.411) is close to the limit (0.45), so a rephrased question may be filtered by mistake. It has to be re-tuned when the embedding model or the documents change.
 - The distance filter runs in application code after the top-5 query, not in SQL.
 - The HNSW index is created with SQL (`scripts/sql/hnsw-index.sql`), not by a Prisma migration, so a fresh database has no index until the script is run (see [database](database.md) and [ADR-0008](adr/0008-hnsw-index.md)).
 - Any authenticated user can list, update and delete any user. There are no roles or ownership checks on `/user`.
-- `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` are required at startup (`app.module.ts` uses `getOrThrow`), so the app cannot run without a NestJS Observe link.
+- NestJS Observe is optional: `ObserveModule` is added only when `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` are set.
+- `AiService.ingest` throws a plain `Error` for an empty document, which becomes `500` instead of `400`.
 - There is no rate limiting on the AI endpoints, so one user can spend the chat provider budget.
 - Swagger UI shows a streamed response only after it finishes. Use `curl -N` to see tokens arrive.

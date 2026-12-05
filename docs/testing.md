@@ -144,5 +144,5 @@ The script prints PASS or FAIL per question, details of every failure, and a sum
 After every change to the prompt, the chat model, the embedding model, chunking settings or `RAG_MAX_DISTANCE`. A change counts as an improvement only if the score does not get worse.
 
 ### Notes
-- Answer checks are substring matches after normalization (lowercase, no markdown, unified dashes, no thousands separators). They can fail a correct answer that uses other wording. Check failures by hand.
+- Answer checks are substring matches after normalization (lowercase, no markdown, unified dashes and apostrophes, no thousands separators, "8 %" treated as "8%"). They can fail a correct answer that uses other wording. Check failures by hand.
 - Results from before 2026-11-30 used `expectedDocIds`, which depended on database ids. Their `Retrieval hit` value is not meaningful (see [ADR-0007](adr/0007-document-chunking.md)).

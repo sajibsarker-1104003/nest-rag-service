@@ -147,3 +147,25 @@ Earlier notes after expanding the document set and adding HNSW (see ADR-0008 for
 - **Eval (`phase1-local`):** `20/20` overall (`15/15` on-topic, `5/5` off-topic, `15/15` retrieval hit), P50 `915 ms`, P95 `1345 ms`.
 - **Baseline (`baseline-results.csv`):** `10/10` queries ok, P50 `869 ms`, P95 `1277 ms`, avg `255` prompt / `84` completion tokens, avg cost `$0.000089` / query.
 - **Soak (`soak-summary.md`, 200 requests, concurrency 1, interval 200 ms):** `200/200` completed (`0.00%` failure rate) in `10.42 min`, P50 `2989 ms`, P95 `3606 ms`, P99 `4069 ms`, avg latency `2913 ms`, avg `258` prompt / `91` completion tokens, avg cost `$0.000093` / query, total estimated cost `$0.0187`.
+
+## Latency under sustained load
+Observed on 2026-12-05 (three 200-request soaks, one request at a time, 200 ms pause):
+- P50 is about 1 s for the first 60 requests, then about 3 s until the end of the run. The same pattern appeared in all three runs.
+- Right after a soak, on the same API process, `yarn baseline` gave P50 878 ms and P95 1286 ms (10/10 ok), so the API itself was not slower.
+- Memory was flat during the run (below), so the slowdown is not a growing heap in the API.
+- Likely cause: the chat provider slowing down under a steady request rate. This is not proven; the provider side was not measured. To check, log `ttftMs` against `latencyMs` per request, or call the provider directly in a loop.
+
+Memory during the soak run (API started with `yarn start`, no watch mode, `scripts/memlog.sh`):
+
+| Time | RSS |
+| ---- | --- |
+| Fresh start | 169 MB |
+| Peak in the first 2.5 minutes | 204 MB |
+| After the first drop (GC) | 187 MB |
+| End of the soak (about 10 minutes) | 197 MB |
+| Idle, after the soak | 197 MB |
+
+RSS rose about 17% from a fresh start and the steps got smaller. It did not return to the fresh-start value after the run, which is normal for Node heap retention; only a longer run can show whether it keeps growing ([soak-2week](soak-2week.md)).
+
+Soak run 2026-12-05 (200 requests, 9.85 min, 0 failures): P50 3003 ms, P95 3479 ms, P99 3801 ms, average cost 0.000094 USD per query.
+Baseline right after (2026-12-05, clean database, 12 documents): P50 878 ms, P95 1286 ms, average cost 0.000090 USD per query, 10/10 ok.

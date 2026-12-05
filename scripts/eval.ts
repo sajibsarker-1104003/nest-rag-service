@@ -34,6 +34,8 @@ function normalize(s: string): string {
     .replace(/[*_`]/g, '')
     .replace(/[\u2010-\u2015\u2212]/g, '-') // hyphen, non-breaking hyphen, en/em dash, minus
     .replace(/(\d),(\d)/g, '$1$2')
+    .replace(/[\u2018\u2019]/g, "'") // curly apostrophes
+    .replace(/(\d)\s+%/g, '$1%') // "8 %" -> "8%"
     .replace(/\s+/g, ' ');
 }
 
