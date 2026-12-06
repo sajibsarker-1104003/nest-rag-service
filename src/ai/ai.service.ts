@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { BadRequestException, Inject, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -131,6 +131,11 @@ export class AiService {
     return rows.filter((m: any) => m.distance <= this.maxDistance);
   }
 
+  /** Public wrapper for agent tools. Same as private retrieve. */
+  async retrievePublic(userId: number, question: string, limit = 5) {
+    return this.retrieve(userId, question, limit);
+  }
+
   private buildMessages(matches: any[], question: string) {
     const context = matches.map((m) => m.content).join('\n\n');
     return [
@@ -162,7 +167,7 @@ export class AiService {
    */
   async ingest(userId: number, content: string, source?: string) {
     const pieces = chunkText(content, this.chunkOptions);
-    if (!pieces.length) throw new Error('Document is empty after normalization');
+    if (!pieces.length) throw new BadRequestException('Document is empty after normalization');
 
     // Embed first, so a failing embedder does not leave a document without chunks.
     const vectors = await this.embedMany(pieces);

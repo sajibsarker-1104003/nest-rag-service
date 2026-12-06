@@ -21,6 +21,13 @@ All settings come from environment variables. Copy `.env.example` to `.env` and 
 | RAG_CHUNK_SIZE | no | Maximum characters per chunk. Shorter documents stay one chunk | 500 |
 | RAG_CHUNK_OVERLAP | no | Sentences repeated at the start of the next chunk | 1 |
 
+
+| AGENT_MAX_STEPS | no | Max ReAct iterations for `/agent/ask` | 6 |
+| AGENT_MAX_TOKENS | no | Soft total token budget for one agent run | 4000 |
+| AGENT_TIMEOUT_MS | no | Wall-clock timeout for one agent run (ms) | 60000 |
+| REDIS_HOST | no | Redis host for future BullMQ queues | localhost |
+| REDIS_PORT | no | Redis port | 6379 |
+
 A missing required variable stops the app at startup with an error that names it, instead of failing on the first request.
 
 ## Loading the `.env` file

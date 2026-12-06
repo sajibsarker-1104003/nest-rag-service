@@ -1,7 +1,7 @@
 {
   "name": "nest-rag-service",
   "version": "0.0.1",
-  "description": "NestJS RAG service: Prisma, PostgreSQL + pgvector, local embeddings, SSE streaming, JWT auth",
+  "description": "NestJS RAG + Agent service: Prisma, pgvector, BullMQ, tools, OpenTelemetry, SSE, JWT",
   "author": "Sajib Sarker",
   "private": true,
   "license": "MIT",
@@ -50,7 +50,18 @@
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "temporal-polyfill": "^1.0.4"
+    "temporal-polyfill": "^1.0.4",
+    "@nestjs/bullmq": "^11.0.2",
+    "bullmq": "^5.34.5",
+    "@nestjs/throttler": "^6.4.0",
+    "ioredis": "^5.4.2",
+    "zod": "^3.24.1",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/sdk-node": "^0.57.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.57.0",
+    "@opentelemetry/instrumentation-http": "^0.57.0",
+    "@opentelemetry/resources": "^1.30.0",
+    "@opentelemetry/semantic-conventions": "^1.28.0"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",

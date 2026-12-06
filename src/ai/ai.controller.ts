@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { AiService } from './ai.service.js';
 import { AskDto, IngestDto } from './dto/ai.dto.js';
@@ -24,6 +25,7 @@ function userId(req: Request): number {
 }
 
 @ApiTags('ai')
+@Throttle({ default: { limit: 15, ttl: 60000 } })
 @Controller('ai')
 export class AiController {
   private readonly logger = new Logger(AiController.name);

@@ -1,0 +1,276 @@
+{
+  "label": "2026-12-06-10-49",
+  "passed": 1,
+  "total": 20,
+  "results": [
+    {
+      "id": "q01",
+      "question": "How many days do I have to get a refund?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": false,
+      "topDistance": 0.21656900644302368,
+      "sourceIds": [
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 1318.747234,
+      "answer": "You have 30 days to request a refund."
+    },
+    {
+      "id": "q02",
+      "question": "How long does standard delivery take?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": 0.41793501377105713,
+      "sourceIds": [
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 1261.850551,
+      "answer": "Standard delivery takes 5–7 business days."
+    },
+    {
+      "id": "q03",
+      "question": "How much extra does express delivery cost?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 440.7044570000003,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q04",
+      "question": "What is the support email address?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 310.5027719999998,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q05",
+      "question": "Is return shipping free for a 3000 BDT order?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 262.4661940000001,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q06",
+      "question": "Can I use cash on delivery for a 20000 BDT order?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 239.97056999999995,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q07",
+      "question": "How long is the password reset link valid?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 265.1792970000006,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q08",
+      "question": "How long are gift cards valid?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 284.0808480000005,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q09",
+      "question": "How much does the extended warranty cost?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 195.2226700000001,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q10",
+      "question": "How long does a warranty repair take?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": 0.43253660202026367,
+      "sourceIds": [
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 754.7074229999998,
+      "answer": "I do not know."
+    },
+    {
+      "id": "q11",
+      "question": "What is the warranty period for chargers and cables?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 368.1519589999998,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q12",
+      "question": "How much does international shipping cost for the first kilogram?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 210.03117999999995,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q13",
+      "question": "Which products cannot be shipped internationally?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 260.6921819999998,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q14",
+      "question": "How many days does it take to delete my account after I ask?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": 0.3861926794052124,
+      "sourceIds": [
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 589.4215690000001,
+      "answer": "I do not know."
+    },
+    {
+      "id": "q15",
+      "question": "How many years do you keep my personal data after my last order?",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 425.2498510000005,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q16",
+      "question": "What is the capital of France?",
+      "shouldAnswer": false,
+      "answerOk": false,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 3.4904200000000856,
+      "answer": "",
+      "error": "HTTP 429"
+    },
+    {
+      "id": "q17",
+      "question": "How do I bake a chocolate cake?",
+      "shouldAnswer": false,
+      "answerOk": false,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 2.4411760000002687,
+      "answer": "",
+      "error": "HTTP 429"
+    },
+    {
+      "id": "q18",
+      "question": "Who won the 2022 World Cup?",
+      "shouldAnswer": false,
+      "answerOk": false,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 2.8827030000002196,
+      "answer": "",
+      "error": "HTTP 429"
+    },
+    {
+      "id": "q19",
+      "question": "Explain quantum computing in one sentence.",
+      "shouldAnswer": false,
+      "answerOk": false,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 2.290038999999524,
+      "answer": "",
+      "error": "HTTP 429"
+    },
+    {
+      "id": "q20",
+      "question": "What is the price of an iPhone 15 at ShopEase?",
+      "shouldAnswer": false,
+      "answerOk": false,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 2.4307779999999184,
+      "answer": "",
+      "error": "HTTP 429"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Source plan: *AI Systems Engineer, 12-Month Roadmap* (NestJS / PostgreSQL / AWS 
 | Phase | Months | Deliverable | Status |
 | ----- | ------ | ----------- | ------ |
 | 1. AI backend integration | 0-3 | RAG Q&A module in NestJS with pgvector, SSE, cost baseline | **Built and verified locally** (2026-12-03). The 2-week soak is still open |
-| 2. Agent engineering and observability | 3-6 | Agent service with tools, queue, tracing, evals | **Next**: plan in [phase2-plan](phase2-plan.md) |
+| 2. Agent engineering and observability | 3-6 | Agent service with tools, queue, tracing, evals | **Core done** (2026-12-06): tools + agent loop + throttler + Redis. See [phase2-signoff](phase2-signoff.md) |
 | 3. Architecture depth and platform thinking | 6-9 | Terraform golden path, failure mode analysis, GitOps | Not started |
 | 4. Systematization and output | 9-12 | Open-source template, articles, resume | Not started |
 
@@ -33,8 +33,13 @@ Source plan: *AI Systems Engineer, 12-Month Roadmap* (NestJS / PostgreSQL / AWS 
 Closed since the last status: the docs-DB migration for chunking and ownership is committed ([database](database.md#migration-status)); the `Dockerfile` was added.
 
 ## Phase 2
-Full plan with work packages, limits and checklists: [phase2-plan](phase2-plan.md). Short version:
-- Move ingestion (and long agent runs) behind a queue (`@nestjs/bullmq`, Redis).
-- Define 3 to 5 tools with validation, timeouts and retries; run them in an agent loop with step, token, cost and time limits.
-- OpenTelemetry spans around embedding, retrieval, chat, agent steps and tools, exported to Jaeger.
-- Run `yarn eval` on every prompt, model, chunking or tool change, and store the score per commit.
+Full plan: [phase2-plan](phase2-plan.md). Sign-off: [phase2-signoff](phase2-signoff.md).
+
+Implemented:
+- 3 tools (`search_documents`, `list_documents`, `get_document`) with Zod validation, timeout and retry
+- ReAct agent loop (`POST /agent/ask`) with max steps, token and wall-clock limits; graceful tool timeouts
+- Redis service in Docker Compose; BullMQ dependencies ready
+- `@nestjs/throttler` on AI and agent routes
+- OpenTelemetry packages added (Observe already present from Phase 1)
+
+Still open (see sign-off): full BullMQ ingestion processor, deep OTEL spans + Jaeger export, agent-specific eval questions, per-user cost budget, Phase 1 soak/roles leftovers.

@@ -20,6 +20,9 @@ Ingest text documents, split them into chunks, embed the chunks with a local mod
 - Timeouts and retries on embedding and chat calls; provider outages return `503` instead of `500`
 - Request bodies validated with class-validator
 - 20-question evaluation set, cost/latency baseline (`yarn baseline`), and soak helper (`yarn soak`) for sustained P95 + memory checks
+- **Phase 2 agent**: tool-using ReAct agent (`POST /agent/ask`) with `search_documents`, `list_documents`, `get_document`, hard step/token/time limits, graceful tool timeouts
+- Rate limiting (`@nestjs/throttler`) on `/ai/*` and `/agent/*`
+- Redis in Docker Compose (ready for BullMQ job queues)
 
 ## Results
 
@@ -61,7 +64,7 @@ Details: [docs/architecture.md](docs/architecture.md) | Phase 1 Sign-off: [docs/
 
 ```bash
 cp .env.example .env        # fill in JWT_SECRET and CHAT_API_KEY, see docs/configuration.md
-docker compose up -d        # start both PostgreSQL + pgvector databases
+docker compose up -d        # start both PostgreSQL + pgvector databases and Redis
 yarn install
 yarn contract:emit          # generate Prisma contracts
 yarn db:update              # apply migrations to both databases
@@ -83,6 +86,7 @@ The embedding server must be running at `EMBEDDING_BASE_URL` (default `http://lo
 | POST | `/ai/documents` | JWT | Ingest a document for the signed-in user (chunk, embed, store). Body: `content`, optional `source` |
 | POST | `/ai/ask` | JWT | Ask a question, full answer in one JSON response |
 | POST | `/ai/ask/stream` | JWT | Ask a question, answer streamed over SSE |
+| POST | `/agent/ask` | JWT | Tool-using agent (ReAct loop). Returns answer + steps + limits metadata |
 
 The other `/user` routes (create, list, get, update, delete) also need a JWT; see [docs/architecture.md](docs/architecture.md). Interactive docs (Swagger): `http://localhost:8080/api`
 
