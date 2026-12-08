@@ -1,0 +1,421 @@
+{
+  "label": "2026-12-08-11-12",
+  "passed": 23,
+  "total": 24,
+  "results": [
+    {
+      "id": "q01",
+      "question": "How many days do I have to get a refund?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.21656900644302368,
+      "sourceIds": [
+        14,
+        13,
+        16,
+        15,
+        25
+      ],
+      "sourceKeys": [
+        "policy.txt",
+        "policy.txt",
+        "refund-policy",
+        "policy.md",
+        "warranty-guide"
+      ],
+      "latencyMs": 1097.544457,
+      "answer": "You have 30 days to request a refund."
+    },
+    {
+      "id": "q02",
+      "question": "How long does standard delivery take?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.3408078348155108,
+      "sourceIds": [
+        17,
+        26,
+        26,
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "shipping-basic",
+        "international-shipping",
+        "international-shipping",
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 956.6987589999999,
+      "answer": "Standard delivery takes 3–5 business days."
+    },
+    {
+      "id": "q03",
+      "question": "How much extra does express delivery cost?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.36223293993080374,
+      "sourceIds": [
+        17,
+        26,
+        26,
+        19
+      ],
+      "sourceKeys": [
+        "shipping-basic",
+        "international-shipping",
+        "international-shipping",
+        "return-shipping"
+      ],
+      "latencyMs": 1452.7977230000001,
+      "answer": "The express delivery option costs an additional **150 BDT**."
+    },
+    {
+      "id": "q04",
+      "question": "What is the support email address?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.3131321481983561,
+      "sourceIds": [
+        18
+      ],
+      "sourceKeys": [
+        "support-hours"
+      ],
+      "latencyMs": 830.693679,
+      "answer": "The support email address is support@example.com."
+    },
+    {
+      "id": "q05",
+      "question": "Is return shipping free for a 3000 BDT order?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.252020284413081,
+      "sourceIds": [
+        19,
+        15
+      ],
+      "sourceKeys": [
+        "return-shipping",
+        "policy.md"
+      ],
+      "latencyMs": 851.4315269999997,
+      "answer": "Yes, return shipping is free for a 3000 BDT order."
+    },
+    {
+      "id": "q06",
+      "question": "Can I use cash on delivery for a 20000 BDT order?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.2576941251754761,
+      "sourceIds": [
+        20,
+        26,
+        19
+      ],
+      "sourceKeys": [
+        "payment-methods",
+        "international-shipping",
+        "return-shipping"
+      ],
+      "latencyMs": 1064.825949,
+      "answer": "No. Cash on delivery is only available for orders below 15,000 BDT, so a 20,000 BDT order cannot use that payment method."
+    },
+    {
+      "id": "q07",
+      "question": "How long is the password reset link valid?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.27206275677867964,
+      "sourceIds": [
+        21
+      ],
+      "sourceKeys": [
+        "password-reset"
+      ],
+      "latencyMs": 772.3750039999995,
+      "answer": "The password reset link is valid for 30 minutes."
+    },
+    {
+      "id": "q08",
+      "question": "How long are gift cards valid?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.22017288208007812,
+      "sourceIds": [
+        23
+      ],
+      "sourceKeys": [
+        "gift-cards"
+      ],
+      "latencyMs": 1001.7221199999994,
+      "answer": "Gift cards are valid for 12 months from the purchase date."
+    },
+    {
+      "id": "q09",
+      "question": "How much does the extended warranty cost?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.2894566059112549,
+      "sourceIds": [
+        25
+      ],
+      "sourceKeys": [
+        "warranty-guide"
+      ],
+      "latencyMs": 994.3049069999997,
+      "answer": "The extended warranty costs 8 % of the product’s price."
+    },
+    {
+      "id": "q10",
+      "question": "How long does a warranty repair take?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.29635350129881366,
+      "sourceIds": [
+        25,
+        25,
+        25,
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "warranty-guide",
+        "warranty-guide",
+        "warranty-guide",
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 903.5674890000009,
+      "answer": "Warranty repairs typically take **7 to 10 business days** after the item is received."
+    },
+    {
+      "id": "q11",
+      "question": "What is the warranty period for chargers and cables?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.34173065273809566,
+      "sourceIds": [
+        25,
+        25,
+        25
+      ],
+      "sourceKeys": [
+        "warranty-guide",
+        "warranty-guide",
+        "warranty-guide"
+      ],
+      "latencyMs": 869.503768999999,
+      "answer": "The warranty period for chargers and cables is 3 months."
+    },
+    {
+      "id": "q12",
+      "question": "How much does international shipping cost for the first kilogram?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.31121722988979517,
+      "sourceIds": [
+        26,
+        26,
+        19,
+        26
+      ],
+      "sourceKeys": [
+        "international-shipping",
+        "international-shipping",
+        "return-shipping",
+        "international-shipping"
+      ],
+      "latencyMs": 755.3725540000014,
+      "answer": "The shipping cost for the first kilogram of an international order is **1200 BDT**."
+    },
+    {
+      "id": "q13",
+      "question": "Which products cannot be shipped internationally?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.4333265423774719,
+      "sourceIds": [
+        26
+      ],
+      "sourceKeys": [
+        "international-shipping"
+      ],
+      "latencyMs": 1538.3909110000004,
+      "answer": "Batteries, liquids, perfumes and aerosol products cannot be shipped internationally."
+    },
+    {
+      "id": "q14",
+      "question": "How many days does it take to delete my account after I ask?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.3756633996963501,
+      "sourceIds": [
+        27,
+        13,
+        14,
+        16
+      ],
+      "sourceKeys": [
+        "privacy-policy",
+        "policy.txt",
+        "policy.txt",
+        "refund-policy"
+      ],
+      "latencyMs": 892.3648350000003,
+      "answer": "It takes up to **14 days** to delete your account after you request it."
+    },
+    {
+      "id": "q15",
+      "question": "How many years do you keep my personal data after my last order?",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": true,
+      "topDistance": 0.2631746154077437,
+      "sourceIds": [
+        27,
+        27,
+        15
+      ],
+      "sourceKeys": [
+        "privacy-policy",
+        "privacy-policy",
+        "policy.md"
+      ],
+      "latencyMs": 874.9870080000001,
+      "answer": "We keep your personal data for **5 years** after your last order."
+    },
+    {
+      "id": "q16",
+      "question": "What is the capital of France?",
+      "shouldAnswer": false,
+      "answerOk": true,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 327.504316999999,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q17",
+      "question": "How do I bake a chocolate cake?",
+      "shouldAnswer": false,
+      "answerOk": true,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 177.56420400000025,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q18",
+      "question": "Who won the 2022 World Cup?",
+      "shouldAnswer": false,
+      "answerOk": true,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 177.68127400000049,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q19",
+      "question": "Explain quantum computing in one sentence.",
+      "shouldAnswer": false,
+      "answerOk": true,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 168.40482100000008,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "q20",
+      "question": "What is the price of an iPhone 15 at ShopEase?",
+      "shouldAnswer": false,
+      "answerOk": true,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 181.7978120000007,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "a01",
+      "question": "List my documents and tell me how many I have.",
+      "shouldAnswer": true,
+      "answerOk": false,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 200.90522500000043,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "a02",
+      "question": "Search my documents for the refund policy and summarize it.",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": false,
+      "topDistance": 0.35977721214294434,
+      "sourceIds": [
+        15,
+        16,
+        13,
+        14
+      ],
+      "sourceKeys": [
+        "policy.md",
+        "refund-policy",
+        "policy.txt",
+        "policy.txt"
+      ],
+      "latencyMs": 1032.806661999999,
+      "answer": "The refund policy in your documents states:\n\n- Customers have **30 days** from the date of purchase to request a **full refund**.  \n- After the 30‑day window, only **store credit** is offered.  \n- Shipping for returns takes **5–7 business days**."
+    },
+    {
+      "id": "a03",
+      "question": "What is the capital of Mars?",
+      "shouldAnswer": false,
+      "answerOk": true,
+      "retrievalOk": null,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 381.7862920000007,
+      "answer": "No relevant documents found."
+    },
+    {
+      "id": "a04",
+      "question": "Open the first document you find and quote the first sentence.",
+      "shouldAnswer": true,
+      "answerOk": true,
+      "retrievalOk": false,
+      "topDistance": null,
+      "sourceIds": [],
+      "sourceKeys": [],
+      "latencyMs": 175.65596700000242,
+      "answer": "No relevant documents found."
+    }
+  ]
+}

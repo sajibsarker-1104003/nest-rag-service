@@ -25,7 +25,7 @@ function userId(req: Request): number {
 }
 
 @ApiTags('ai')
-@Throttle({ default: { limit: 15, ttl: 60000 } })
+@Throttle({ default: { limit: 120, ttl: 60000 } })
 @Controller('ai')
 export class AiController {
   private readonly logger = new Logger(AiController.name);

@@ -21,6 +21,7 @@ Ingest text documents, split them into chunks, embed the chunks with a local mod
 - Request bodies validated with class-validator
 - 20-question evaluation set, cost/latency baseline (`yarn baseline`), and soak helper (`yarn soak`) for sustained P95 + memory checks
 - **Phase 2 agent**: tool-using ReAct agent (`POST /agent/ask`) with `search_documents`, `list_documents`, `get_document`, hard step/token/time limits, graceful tool timeouts
+- **Phase 2 queue/tracing (skeleton)**: BullMQ + Redis (`QueueModule`), OpenTelemetry spans on agent/LLM/tools (`src/telemetry/tracing.ts`); see [phase2-progress](docs/phase2-progress.md)
 - Rate limiting (`@nestjs/throttler`) on `/ai/*` and `/agent/*`
 - Redis in Docker Compose (ready for BullMQ job queues)
 
@@ -147,7 +148,7 @@ Plan: 12-month AI Systems Engineer roadmap. This repository is **Phase 1** (AI b
 - [x] Docs-DB migrations for chunking and ownership ([docs/database.md](docs/database.md#migration-status))
 - [ ] Two-week soak run in a test environment (RSS before/after + `soak-summary.md`)
 - [ ] Roles on `/user`, rate limiting, multi-user retrieval check ([docs/roadmap.md](docs/roadmap.md#open-items-before-phase-1-is-fully-closed))
-- [ ] Phase 2: task queue, OpenTelemetry tracing, tool use and agent loop, evals on every change ([docs/phase2-plan.md](docs/phase2-plan.md))
+- [x] Phase 2 (partial): agent tools + loop done; BullMQ + OTEL skeletons; agent eval cases — details in [docs/phase2-progress.md](docs/phase2-progress.md)
 
 ## Contributing
 

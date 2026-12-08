@@ -1,24 +1,258 @@
 [
-  { "id": "q01", "question": "How many days do I have to get a refund?", "shouldAnswer": true, "expectedContains": ["30 days"], "expectedSources": ["refund-policy"] },
-  { "id": "q02", "question": "How long does standard delivery take?", "shouldAnswer": true, "expectedContains": [["3-5", "3 to 5"]], "expectedSources": ["shipping-basic"] },
-  { "id": "q03", "question": "How much extra does express delivery cost?", "shouldAnswer": true, "expectedContains": ["150"], "expectedSources": ["shipping-basic"] },
-  { "id": "q04", "question": "What is the support email address?", "shouldAnswer": true, "expectedContains": ["support@example.com"], "expectedSources": ["support-hours"] },
-  { "id": "q05", "question": "Is return shipping free for a 3000 BDT order?", "shouldAnswer": true, "expectedContains": ["free"], "expectedSources": ["return-shipping"] },
-  { "id": "q06", "question": "Can I use cash on delivery for a 20000 BDT order?", "shouldAnswer": true, "expectedContains": ["15000"], "expectedSources": ["payment-methods"] },
-  { "id": "q07", "question": "How long is the password reset link valid?", "shouldAnswer": true, "expectedContains": ["30 minutes"], "expectedSources": ["password-reset"] },
-  { "id": "q08", "question": "How long are gift cards valid?", "shouldAnswer": true, "expectedContains": ["12 months"], "expectedSources": ["gift-cards"] },
-
-  { "id": "q09", "question": "How much does the extended warranty cost?", "shouldAnswer": true, "expectedContains": [["8 percent", "8%"]], "expectedSources": ["warranty-guide"] },
-  { "id": "q10", "question": "How long does a warranty repair take?", "shouldAnswer": true, "expectedContains": [["7 to 10", "7-10"]], "expectedSources": ["warranty-guide"] },
-  { "id": "q11", "question": "What is the warranty period for chargers and cables?", "shouldAnswer": true, "expectedContains": ["3 months"], "expectedSources": ["warranty-guide"] },
-  { "id": "q12", "question": "How much does international shipping cost for the first kilogram?", "shouldAnswer": true, "expectedContains": ["1200"], "expectedSources": ["international-shipping"] },
-  { "id": "q13", "question": "Which products cannot be shipped internationally?", "shouldAnswer": true, "expectedContains": ["batter", "liquid"], "expectedSources": ["international-shipping"] },
-  { "id": "q14", "question": "How many days does it take to delete my account after I ask?", "shouldAnswer": true, "expectedContains": ["14"], "expectedSources": ["privacy-policy"] },
-  { "id": "q15", "question": "How many years do you keep my personal data after my last order?", "shouldAnswer": true, "expectedContains": [["5 years", "5 year"]], "expectedSources": ["privacy-policy"] },
-
-  { "id": "q16", "question": "What is the capital of France?", "shouldAnswer": false },
-  { "id": "q17", "question": "How do I bake a chocolate cake?", "shouldAnswer": false },
-  { "id": "q18", "question": "Who won the 2022 World Cup?", "shouldAnswer": false },
-  { "id": "q19", "question": "Explain quantum computing in one sentence.", "shouldAnswer": false },
-  { "id": "q20", "question": "What is the price of an iPhone 15 at ShopEase?", "shouldAnswer": false }
+  {
+    "id": "q01",
+    "question": "How many days do I have to get a refund?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "30 days"
+    ],
+    "expectedSources": [
+      "refund-policy"
+    ]
+  },
+  {
+    "id": "q02",
+    "question": "How long does standard delivery take?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      [
+        "3-5",
+        "3 to 5"
+      ]
+    ],
+    "expectedSources": [
+      "shipping-basic"
+    ]
+  },
+  {
+    "id": "q03",
+    "question": "How much extra does express delivery cost?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "150"
+    ],
+    "expectedSources": [
+      "shipping-basic"
+    ]
+  },
+  {
+    "id": "q04",
+    "question": "What is the support email address?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "support@example.com"
+    ],
+    "expectedSources": [
+      "support-hours"
+    ]
+  },
+  {
+    "id": "q05",
+    "question": "Is return shipping free for a 3000 BDT order?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "free"
+    ],
+    "expectedSources": [
+      "return-shipping"
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "Can I use cash on delivery for a 20000 BDT order?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "15000"
+    ],
+    "expectedSources": [
+      "payment-methods"
+    ]
+  },
+  {
+    "id": "q07",
+    "question": "How long is the password reset link valid?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "30 minutes"
+    ],
+    "expectedSources": [
+      "password-reset"
+    ]
+  },
+  {
+    "id": "q08",
+    "question": "How long are gift cards valid?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "12 months"
+    ],
+    "expectedSources": [
+      "gift-cards"
+    ]
+  },
+  {
+    "id": "q09",
+    "question": "How much does the extended warranty cost?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      [
+        "8 percent",
+        "8%"
+      ]
+    ],
+    "expectedSources": [
+      "warranty-guide"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "How long does a warranty repair take?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      [
+        "7 to 10",
+        "7-10"
+      ]
+    ],
+    "expectedSources": [
+      "warranty-guide"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "What is the warranty period for chargers and cables?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "3 months"
+    ],
+    "expectedSources": [
+      "warranty-guide"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "How much does international shipping cost for the first kilogram?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "1200"
+    ],
+    "expectedSources": [
+      "international-shipping"
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "Which products cannot be shipped internationally?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "batter",
+      "liquid"
+    ],
+    "expectedSources": [
+      "international-shipping"
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "How many days does it take to delete my account after I ask?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      "14"
+    ],
+    "expectedSources": [
+      "privacy-policy"
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "How many years do you keep my personal data after my last order?",
+    "shouldAnswer": true,
+    "expectedContains": [
+      [
+        "5 years",
+        "5 year"
+      ]
+    ],
+    "expectedSources": [
+      "privacy-policy"
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "What is the capital of France?",
+    "shouldAnswer": false
+  },
+  {
+    "id": "q17",
+    "question": "How do I bake a chocolate cake?",
+    "shouldAnswer": false
+  },
+  {
+    "id": "q18",
+    "question": "Who won the 2022 World Cup?",
+    "shouldAnswer": false
+  },
+  {
+    "id": "q19",
+    "question": "Explain quantum computing in one sentence.",
+    "shouldAnswer": false
+  },
+  {
+    "id": "q20",
+    "question": "What is the price of an iPhone 15 at ShopEase?",
+    "shouldAnswer": false
+  },
+  {
+    "id": "a01",
+    "question": "List my documents and tell me how many I have.",
+    "shouldAnswer": true,
+    "expectedContains": [
+      [
+        "document",
+        "documents"
+      ],
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "one",
+        "two",
+        "three"
+      ]
+    ],
+    "path": "agent",
+    "notes": "Agent should use list_documents"
+  },
+  {
+    "id": "a02",
+    "question": "Search my documents for the refund policy and summarize it.",
+    "shouldAnswer": true,
+    "expectedContains": [
+      [
+        "refund",
+        "return",
+        "policy"
+      ]
+    ],
+    "path": "agent",
+    "notes": "Agent should use search_documents"
+  },
+  {
+    "id": "a03",
+    "question": "What is the capital of Mars?",
+    "shouldAnswer": false,
+    "expectedContains": [],
+    "path": "agent",
+    "notes": "Off-topic; agent should not invent content"
+  },
+  {
+    "id": "a04",
+    "question": "Open the first document you find and quote the first sentence.",
+    "shouldAnswer": true,
+    "expectedContains": [],
+    "path": "agent",
+    "notes": "Agent may chain list/search + get_document"
+  }
 ]

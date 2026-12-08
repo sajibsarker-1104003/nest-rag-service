@@ -21,7 +21,7 @@ function userId(req: Request): number {
 }
 
 @ApiTags('agent')
-@Throttle({ default: { limit: 10, ttl: 60000 } })
+@Throttle({ default: { limit: 60, ttl: 60000 } })
 @Controller('agent')
 export class AgentController {
   private readonly logger = new Logger(AgentController.name);

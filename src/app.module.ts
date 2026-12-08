@@ -1,4 +1,4 @@
-import { Module, type DynamicModule } from '@nestjs/common';
+import { Module, type DynamicModule, type Type } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { createObserveModule } from '@nestjs/observe';
 import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UserModule } from './user/user.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { AgentModule } from './agent/agent.module.js';
+import { QueueModule } from './queue/queue.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -30,22 +31,26 @@ function optionalObserveModule(): DynamicModule[] {
   ];
 }
 
+/** BullMQ is optional: set DISABLE_QUEUE=1 to skip worker registration. */
+function optionalQueueModule(): Array<Type<unknown> | DynamicModule> {
+  if (
+    process.env.DISABLE_QUEUE === '1' ||
+    process.env.DISABLE_QUEUE === 'true'
+  ) {
+    return [];
+  }
+  return [QueueModule];
+}
+
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot([
-      {
-        name: 'default',
-        ttl: 60_000,
-        limit: 30,
-      },
-      {
-        name: 'ai',
-        ttl: 60_000,
-        limit: 15,
-      },
+      { name: 'default', ttl: 60_000, limit: 120 },
+      { name: 'ai', ttl: 60_000, limit: 120 },
     ]),
     ...optionalObserveModule(),
+    ...optionalQueueModule(),
     PrismaModule,
     AuthModule,
     UserModule,

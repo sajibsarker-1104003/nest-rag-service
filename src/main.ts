@@ -2,8 +2,11 @@ import { NestFactory } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { createValidationPipe } from './common/validation-pipe.js';
+import { initTracingIfConfigured } from './telemetry/tracing.js';
 
 async function bootstrap() {
+  await initTracingIfConfigured();
+
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
@@ -12,10 +15,11 @@ async function bootstrap() {
   app.useGlobalPipes(createValidationPipe());
 
   const config = new DocumentBuilder()
-    .setTitle('AI Backend Phase 1')
-    .setDescription('RAG Q&A API')
-    .setVersion('1.0')
+    .setTitle('AI Backend Phase 1+2')
+    .setDescription('RAG Q&A + tool-using Agent API')
+    .setVersion('1.1')
     .addTag('ai')
+    .addTag('agent')
     .addTag('user')
     .addBearerAuth(
       {

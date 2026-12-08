@@ -1,6 +1,6 @@
 # Soak test summary
 
-Generated: 2026-12-05T18:04:27.826Z
+Generated: 2026-12-06T12:00:36.954Z
 
 ## Config
 | Item | Value |
@@ -16,19 +16,19 @@ Generated: 2026-12-05T18:04:27.826Z
 ## Results
 | Metric | Value |
 | ------ | ----- |
-| Elapsed | 4.43 min |
+| Elapsed | 0.58 min |
 | Completed | 100 |
-| OK | 100 |
-| Failures | 0 |
-| Failure rate | 0.00% |
-| P50 latency | 2912 ms |
-| P95 latency | 3309 ms |
-| P99 latency | 3534 ms |
-| Avg latency | 2445 ms |
-| Avg prompt tokens | 260 |
+| OK | 15 |
+| Failures | 85 |
+| Failure rate | 85.00% |
+| P50 latency | 917 ms |
+| P95 latency | 1270 ms |
+| P99 latency | 1270 ms |
+| Avg latency | 905 ms |
+| Avg prompt tokens | 282 |
 | Avg completion tokens | 90 |
-| Avg cost / query | $0.000093 |
-| Total estimated cost | $0.0093 |
+| Avg cost / query | $0.000096 |
+| Total estimated cost | $0.0014 |
 
 ## Memory-leak checklist (manual, required for Phase 1 assessment)
 1. Before the soak: note RSS / heap of the API process (`ps -o rss= -p <pid>` or `docker stats`).
